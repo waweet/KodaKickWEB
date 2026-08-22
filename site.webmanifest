@@ -1,0 +1,19 @@
+{
+  "name": "KodaKick",
+  "short_name": "KodaKick",
+  "icons": [
+    {
+      "src": "kodakick-app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "kodakick-app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#0A1320",
+  "background_color": "#0A1320",
+  "display": "standalone"
+}

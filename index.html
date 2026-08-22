@@ -3,8 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KodaKick — Futsal legende se rodijo tukaj.</title>
-    <meta name="description" content="AI vodja nogometnih terminov za rekreacijske skupine. KodaKick z umetno inteligenco ustvari pravične ekipe, beleži rezultate in statistiko sezone.">
+    <title>KodaKick – aplikacija za rekreativni nogomet</title>
+    <meta name="description" content="Organiziraj nogometni termin, z AI sestavi uravnotežene ekipe, spremljaj rezultat v živo in vodi statistiko sezone s KodaKickom.">
+    <meta name="theme-color" content="#0A1320">
+    
+    <!-- OpenGraph & Social Metadata -->
+    <meta property="og:title" content="KodaKick – aplikacija za rekreativni nogomet">
+    <meta property="og:description" content="Nogometni termin brez WhatsApp kaosa. Prijave igralcev, AI uravnotežene ekipe, rezultat v živo in statistika sezone.">
+    <meta property="og:image" content="kodakick-horizontal-no-slogan.png">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
     
     <!-- Google Fonts: Bebas Neue and Manrope -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,214 +20,571 @@
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     
     <link rel="stylesheet" href="styles.css">
-    <link rel="icon" href="Logo KodaKick_samologo.png" type="image/png">
+    
+    <!-- Favicons & Brand Icons -->
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" href="kodakick-mark-dark-bg.svg" type="image/svg+xml">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
 </head>
-<body>
-    <div class="min-h-screen bg-background text-foreground">
+<body class="bg-background text-foreground min-h-screen">
+    <div class="min-h-screen bg-background text-foreground flex flex-col justify-between">
+        
         <!-- Header -->
-        <header class="fixed top-0 z-50 w-full backdrop-blur-lg bg-background/70 border-b border-border">
-            <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
-                <a href="#top" class="flex items-center gap-2">
-                    <span class="grid h-8 w-8 place-items-center rounded-md bg-primary text-primary-foreground font-display text-xl">K</span>
+        <header id="main-header" class="fixed top-0 z-50 w-full backdrop-blur-lg bg-background/80 border-b border-border">
+            <div id="header-container" class="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
+                <a href="#top" class="flex items-center gap-3 shrink-0">
+                    <img src="kodakick-mark-dark-bg.png" alt="KodaKick Mark" class="h-8 w-auto object-contain" />
                     <span class="font-display text-2xl tracking-wider">KODA<span class="text-primary">KICK</span></span>
                 </a>
-                <nav class="hidden gap-8 md:flex">
-                    <a href="#players" class="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">Igralci</a>
-                    <a href="#scoreboard" class="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">Semafor</a>
-                    <a href="#stats" class="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">Statistika</a>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#how-it-works" class="text-base font-medium text-muted-foreground transition-colors hover:text-foreground">Kako deluje</a>
+                    <a href="#ai-selector" class="text-base font-medium text-muted-foreground transition-colors hover:text-foreground">Digitalni selektor</a>
+                    <a href="#scoreboard" class="text-base font-medium text-muted-foreground transition-colors hover:text-foreground">Funkcije</a>
+                    <a href="#for-who" class="text-base font-medium text-muted-foreground transition-colors hover:text-foreground">Za koga</a>
+                    <a href="#faq" class="text-base font-medium text-muted-foreground transition-colors hover:text-foreground">FAQ</a>
                 </nav>
-                <a href="https://app.kodakick.com" class="rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-transform hover:scale-105">Zaženi app</a>
+
+                <div class="hidden md:flex items-center gap-4 shrink-0">
+                    <a href="https://app.kodakick.com" data-analytics="nav_open_app_click" class="rounded-md bg-primary px-5 py-2.5 text-base font-semibold text-primary-foreground shadow-[var(--shadow-glow)] transition-transform hover:scale-105">Zaženi app</a>
+                </div>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" aria-label="Odpri meni" class="md:hidden grid h-10 w-10 place-items-center rounded-lg border border-border bg-surface/50 text-foreground">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile Menu Dropdown -->
+            <div id="mobile-menu" class="hidden border-b border-border bg-background/95 backdrop-blur-xl px-6 py-6 md:hidden">
+                <nav class="flex flex-col gap-4">
+                    <a href="#how-it-works" class="mobile-nav-link text-lg font-medium text-foreground">Kako deluje</a>
+                    <a href="#ai-selector" class="mobile-nav-link text-lg font-medium text-foreground">Digitalni selektor</a>
+                    <a href="#scoreboard" class="mobile-nav-link text-lg font-medium text-foreground">Funkcije</a>
+                    <a href="#for-who" class="mobile-nav-link text-lg font-medium text-foreground">Za koga</a>
+                    <a href="#faq" class="mobile-nav-link text-lg font-medium text-foreground">FAQ</a>
+                    <a href="https://app.kodakick.com" data-analytics="nav_open_app_click" class="mt-2 w-full rounded-md bg-primary py-3 text-center text-base font-semibold text-primary-foreground">Zaženi KodaKick</a>
+                </nav>
             </div>
         </header>
 
-        <!-- Hero Section -->
-        <section id="top" class="relative isolate overflow-hidden pt-32 pb-24 md:pt-40 md:pb-32">
+        <!-- Full-Width & Full-Height Hero Section -->
+        <section id="top" class="relative isolate min-h-[90vh] flex flex-col justify-center overflow-hidden pt-32 pb-24 md:pt-40 md:pb-32">
+            <!-- Fullscreen Background Image -->
             <div class="absolute inset-0 -z-10">
-                <img src="hero-futsal.jpg" alt="Futsal court" width="1920" height="1200" class="h-full w-full object-cover opacity-40"/>
-                <div class="absolute inset-0 bg-gradient-to-b from-background/40 via-background/70 to-background"></div>
-                <div class="absolute inset-0 bg-court-lines opacity-40"></div>
+                <img src="hero-bg-full.jpg" alt="KodaKick nogometni termin in vodenje v živo" class="h-full w-full object-cover object-right md:object-center" />
+                <div class="absolute inset-0 bg-gradient-to-r from-background/95 via-background/80 to-background/30 md:to-transparent"></div>
+                <div class="absolute inset-0 bg-gradient-to-b from-background/70 via-transparent to-background"></div>
             </div>
-            <div class="mx-auto max-w-7xl px-6 text-center">
-                <p class="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-surface/60 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-muted-foreground backdrop-blur">
-                    <span class="h-1.5 w-1.5 rounded-full bg-primary animate-pulse"></span>Razvito posebej za igrišče
-                </p>
-                <h1 class="mx-auto max-w-5xl font-display text-6xl uppercase leading-[0.9] tracking-tight md:text-8xl lg:text-[9rem]">
-                    Futsal legende<br/><span class="text-primary">se rodijo tukaj.</span>
-                </h1>
-                <p class="mx-auto mt-8 max-w-2xl text-lg text-muted-foreground md:text-xl">
-                    Enostaven in učinkovit sistem za vodenje terminov — sestavite ekipe, spremljajte semafor v živo in beležite statistiko sezone.
-                </p>
-                <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
-                    <a href="https://app.kodakick.com" class="group inline-flex items-center gap-2 rounded-md bg-primary px-8 py-4 font-display text-xl uppercase tracking-wider text-primary-foreground shadow-[var(--shadow-glow)] transition-transform hover:scale-105">
-                        Zaženi prvo tekmo<span class="transition-transform group-hover:translate-x-1">→</span>
-                    </a>
-                    <a href="#players" class="rounded-md border border-border bg-surface/50 px-8 py-4 font-display text-xl uppercase tracking-wider text-foreground backdrop-blur transition-colors hover:bg-surface">Kaj ponuja</a>
-                </div>
-                
-                <!-- Scoreboard preview -->
-                <div class="mx-auto mt-20 max-w-2xl rounded-2xl border border-border bg-surface/80 p-6 shadow-2xl backdrop-blur">
-                    <div class="mb-3 flex items-center justify-between text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-                        <span class="flex items-center gap-2">
-                            <span class="h-2 w-2 rounded-full bg-destructive animate-pulse"></span>Live · 2. polčas
-                        </span>
-                        <span>TŠD Pritisk</span>
+
+            <div class="mx-auto max-w-7xl px-6 w-full">
+                <div class="max-w-3xl text-left">
+                    <!-- Context Pill -->
+                    <p class="mb-6 inline-flex items-center gap-2.5 rounded-full border border-border bg-surface/80 px-4 py-1.5 text-sm font-semibold uppercase tracking-widest text-primary backdrop-blur">
+                        <span class="h-2 w-2 rounded-full bg-primary animate-pulse"></span>
+                        <span>Mali nogomet · 5v5 · 6v6 · 7v7 · Futsal</span>
+                    </p>
+
+                    <!-- Main H1 Proposition -->
+                    <h1 class="font-display text-5xl uppercase leading-[0.95] tracking-tight sm:text-7xl md:text-8xl lg:text-[8.5rem]">
+                        Nogometni termin<br/>
+                        <span class="text-primary">brez WhatsApp kaosa.</span>
+                    </h1>
+
+                    <!-- Subheadline -->
+                    <p class="mt-6 max-w-2xl text-lg md:text-2xl text-muted-foreground leading-relaxed">
+                        Prijave igralcev, AI uravnotežene ekipe, rezultat v živo in statistika sezone. Vse na enem mestu.
+                    </p>
+
+                    <!-- CTAs -->
+                    <div class="mt-10 flex flex-wrap items-center gap-4">
+                        <a href="https://app.kodakick.com" data-analytics="hero_create_match_click" class="group inline-flex items-center gap-2 rounded-md bg-primary px-8 py-4 font-display text-2xl uppercase tracking-wider text-primary-foreground shadow-[var(--shadow-glow)] transition-transform hover:scale-105">
+                            Ustvari prvi termin <span class="transition-transform group-hover:translate-x-1">→</span>
+                        </a>
+                        <a href="#how-it-works" data-analytics="hero_demo_click" class="rounded-md border border-border bg-surface/70 px-8 py-4 font-display text-2xl uppercase tracking-wider text-foreground backdrop-blur transition-colors hover:bg-surface">
+                            Poglej, kako deluje
+                        </a>
                     </div>
-                    <div class="grid grid-cols-3 items-center gap-4">
-                        <div class="text-center">
-                            <div class="font-display text-sm uppercase tracking-widest text-[var(--color-team-orange)]">Oranžni</div>
-                            <div class="font-display text-7xl text-[var(--color-team-orange)]">1</div>
+
+                    <!-- Brand Slogan Tagline -->
+                    <p class="mt-6 text-sm uppercase tracking-widest text-muted-foreground font-medium">
+                        Futsal legende se rodijo tukaj.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: How It Works (Preprost Potek - Spacious & Prominent) -->
+        <section id="how-it-works" class="border-t border-border py-24 md:py-32">
+            <div class="mx-auto max-w-7xl px-6">
+                <div class="text-center max-w-4xl mx-auto mb-16 md:mb-20">
+                    <p class="text-sm font-semibold uppercase tracking-[0.3em] text-primary mb-3">Preprost potek</p>
+                    <h2 class="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl uppercase leading-none tracking-tight">Od skupine do začetnega žvižga</h2>
+                    <p class="mt-6 text-xl md:text-2xl text-muted-foreground leading-relaxed">Trije preprosti koraki do popolno organiziranega nogometnega termina.</p>
+                </div>
+
+                <!-- Spacious Responsive Grid with Generous Card Padding -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+                    <!-- Step 1 -->
+                    <div class="rounded-2xl border border-border bg-surface/50 p-8 lg:p-10 backdrop-blur hover:bg-surface transition-all hover:-translate-y-1 flex flex-col justify-between space-y-6">
+                        <div>
+                            <div class="font-display text-6xl lg:text-7xl text-primary/40 mb-4">01</div>
+                            <h3 class="font-display text-3xl lg:text-4xl uppercase tracking-wider text-foreground mb-4">1. Kdo igra?</h3>
+                            <p class="text-base lg:text-lg text-muted-foreground leading-relaxed">
+                                Ustvari termin in označi prijavljene igralce. Hitro dodajanje novih posameznikov brez zapletov.
+                            </p>
                         </div>
-                        <div class="text-center">
-                            <div class="font-display text-5xl md:text-6xl tabular-nums">07:36</div>
-                            <div class="mt-1 text-xs uppercase tracking-widest text-muted-foreground">vs</div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="rounded-2xl border border-primary/60 bg-surface/80 p-8 lg:p-10 backdrop-blur shadow-[var(--shadow-glow)] flex flex-col justify-between space-y-6">
+                        <div>
+                            <div class="font-display text-6xl lg:text-7xl text-primary mb-4">02</div>
+                            <h3 class="font-display text-3xl lg:text-4xl uppercase tracking-wider text-foreground mb-4">2. KodaKick sestavi ekipi</h3>
+                            <p class="text-base lg:text-lg text-muted-foreground leading-relaxed">
+                                AI algoritem analizira moč posameznikov in v sekundi pripravi čim bolj uravnoteženo razdelitev.
+                            </p>
                         </div>
-                        <div class="text-center">
-                            <div class="font-display text-sm uppercase tracking-widest text-[var(--color-team-blue)]">Modri</div>
-                            <div class="font-display text-7xl text-[var(--color-team-blue)]">2</div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="rounded-2xl border border-border bg-surface/50 p-8 lg:p-10 backdrop-blur hover:bg-surface transition-all hover:-translate-y-1 flex flex-col justify-between space-y-6">
+                        <div>
+                            <div class="font-display text-6xl lg:text-7xl text-primary/40 mb-4">03</div>
+                            <h3 class="font-display text-3xl lg:text-4xl uppercase tracking-wider text-foreground mb-4">3. Začni tekmo</h3>
+                            <p class="text-base lg:text-lg text-muted-foreground leading-relaxed">
+                                Vodi rezultat, čas, gole in statistiko sezone neposredno ob igrišču ali na večjem zaslonu.
+                            </p>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Players Section -->
-        <section id="players" class="border-t border-border py-24 md:py-32">
+        <!-- Section 2: Digital Selector (AI Team Allocation - Main Differentiator) -->
+        <section id="ai-selector" class="border-t border-border py-24 md:py-32">
             <div class="mx-auto max-w-7xl px-6">
                 <div class="grid items-center gap-12 md:gap-20 lg:grid-cols-2">
                     <div>
                         <div class="mb-6 flex items-center gap-4">
-                            <span class="font-display text-6xl tabular-nums" style="color:var(--color-team-orange)">01</span>
-                            <span class="text-xs font-semibold uppercase tracking-[0.3em] text-muted-foreground">Priprava tekme</span>
+                            <span class="font-display text-5xl tabular-nums text-primary">01</span>
+                            <span class="text-sm font-semibold uppercase tracking-[0.3em] text-primary">Digitalni Selektor</span>
                         </div>
-                        <h2 class="font-display text-5xl uppercase leading-none md:text-6xl">Kdo pride na termin?</h2>
-                        <p class="mt-4 text-xl font-semibold" style="color:var(--color-team-orange)">Hitra izbira igralcev pred tekmo</p>
-                        <p class="mt-6 text-lg leading-relaxed text-muted-foreground">
-                            Na začetku preprosto označite igralce, ki so potrdili udeležbo. Aplikacija omogoča hiter pregled vseh prijavljenih, da lahko z enim klikom zgenerirate uravnoteženi ekipi in začnete z igro.
+                        <h2 class="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl uppercase leading-none tracking-tight">
+                            Konec pregovarjanja,<br/><span class="text-primary">kdo igra s kom.</span>
+                        </h2>
+                        <p class="mt-6 text-xl md:text-2xl font-semibold text-primary leading-snug">
+                            Izberi igralce, KodaKick pa z AI sestavi čim bolj uravnoteženi ekipi glede na moč igralcev.
                         </p>
-                        <ul class="mt-8 space-y-3">
-                            <li class="flex items-center gap-3">
-                                <span class="grid h-6 w-6 place-items-center rounded-full text-xs font-bold" style="background-color:var(--color-team-orange);color:var(--color-background)">✓</span>
-                                <span class="font-medium">Pregleden seznam potrjenih</span>
-                            </li>
-                            <li class="flex items-center gap-3">
-                                <span class="grid h-6 w-6 place-items-center rounded-full text-xs font-bold" style="background-color:var(--color-team-orange);color:var(--color-background)">✓</span>
-                                <span class="font-medium">Hitro dodajanje novih igralcev</span>
-                            </li>
-                            <li class="flex items-center gap-3">
-                                <span class="grid h-6 w-6 place-items-center rounded-full text-xs font-bold" style="background-color:var(--color-team-orange);color:var(--color-background)">✓</span>
-                                <span class="font-medium">Prilagajanje moči posameznikov</span>
-                            </li>
-                        </ul>
+                        <p class="mt-4 text-base md:text-lg leading-relaxed text-muted-foreground">
+                            Brez nepotrebnega pritoževanja pred tekmo ali neenakomernih moštev. Inteligentni algoritem poskrbi za napete in izenačene tekme vse do zadnje minute.
+                        </p>
+
+                        <!-- Simulated AI Flow Widget -->
+                        <div class="mt-8 rounded-xl border border-border bg-surface/80 p-6 lg:p-8 shadow-lg backdrop-blur">
+                            <div class="flex items-center justify-between text-xs font-mono uppercase tracking-widest text-muted-foreground mb-3">
+                                <span>AI Algoritem</span>
+                                <span class="text-primary font-bold">12 igralcev</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-2 rounded-lg bg-background/80 px-5 py-4 text-base md:text-lg font-semibold font-mono border border-border">
+                                <span>12 Igralcev</span>
+                                <span class="text-primary">→ AI analiza →</span>
+                                <span class="text-foreground"><span class="text-primary">Modri 6</span> : <span class="text-muted-foreground">Beli 6</span></span>
+                            </div>
+                            <p class="mt-4 text-sm text-muted-foreground">
+                                💡 <strong class="text-foreground">Organizatorska prilagoditev:</strong> Moč igralcev lahko organizator ročno prilagaja, sistem pa jo uporabi pri sestavljanju ekip.
+                            </p>
+                        </div>
+
+                        <div class="mt-10">
+                            <a href="https://app.kodakick.com" data-analytics="ai_section_cta_click" class="group inline-flex items-center gap-2 rounded-md bg-primary px-8 py-4 font-display text-2xl uppercase tracking-wider text-primary-foreground shadow-[var(--shadow-glow)] transition-transform hover:scale-105">
+                                Preizkusi AI selektorja →
+                            </a>
+                        </div>
                     </div>
+
+                    <!-- AI Product Visual -->
                     <div class="relative">
-                        <div class="absolute -inset-4 rounded-3xl opacity-40 blur-2xl" style="background:var(--color-team-orange)"></div>
-                        <img src="feature-players-lovable.jpg" alt="Nabor igralcev" loading="lazy" width="1200" height="912" class="relative rounded-2xl border border-border shadow-2xl" style="box-shadow:var(--shadow-glow)"/>
+                        <div class="absolute -inset-4 rounded-3xl opacity-40 blur-2xl style='background:var(--primary)'"></div>
+                        <img src="kodakick-ai-team-generator.webp" alt="KodaKick AI generator uravnoteženih nogometnih ekip" loading="lazy" width="1200" height="912" class="relative rounded-2xl border border-border shadow-2xl w-full" style="box-shadow:var(--shadow-glow)" />
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Scoreboard Section -->
+        <!-- Section 3: Live Scoreboard (Live Tekma) -->
         <section id="scoreboard" class="border-t border-border py-24 md:py-32">
             <div class="mx-auto max-w-7xl px-6">
                 <div class="grid items-center gap-12 md:gap-20 lg:grid-cols-2 lg:[&>div:first-child]:order-2">
                     <div>
                         <div class="mb-6 flex items-center gap-4">
-                            <span class="font-display text-6xl tabular-nums" style="color:var(--color-team-blue)">02</span>
-                            <span class="text-xs font-semibold uppercase tracking-[0.3em] text-muted-foreground">Live vodenje</span>
+                            <span class="font-display text-5xl tabular-nums text-primary">02</span>
+                            <span class="text-sm font-semibold uppercase tracking-[0.3em] text-primary">Live Vodenje</span>
                         </div>
-                        <h2 class="font-display text-5xl uppercase leading-none md:text-6xl">Dve opciji semaforja</h2>
-                        <p class="mt-4 text-xl font-semibold" style="color:var(--color-team-blue)">Klasičen pogled ali Full-Screen za celotno dvorano</p>
-                        <p class="mt-6 text-lg leading-relaxed text-muted-foreground">
-                            Vodite tekmo neposredno ob igrišču in beležite gole ter asistence. Čas se odšteva samodejno. Nudimo dve možnosti prikaza glede na vaše potrebe.
+                        <h2 class="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl uppercase leading-none tracking-tight">Tekma pod nadzorom.</h2>
+                        <p class="mt-6 text-xl md:text-2xl font-semibold text-primary leading-snug">Beleženje rezultatov, časomer in strelci ob igrišču</p>
+                        <p class="mt-4 text-base md:text-lg leading-relaxed text-muted-foreground">
+                            Vodite tekmo neposredno ob igrišču. Samodejno odštevanje časa, beleženje zadetkov in asistenc ter jasen pregled stanja na tekmi.
                         </p>
-                        <ul class="mt-8 space-y-3">
-                            <li class="flex items-center gap-3">
-                                <span class="grid h-6 w-6 place-items-center rounded-full text-xs font-bold" style="background-color:var(--color-team-blue);color:var(--color-background)">✓</span>
-                                <span class="font-medium">Klasičen semafor z igralci</span>
-                            </li>
-                            <li class="flex items-center gap-3">
-                                <span class="grid h-6 w-6 place-items-center rounded-full text-xs font-bold" style="background-color:var(--color-team-blue);color:var(--color-background)">✓</span>
-                                <span class="font-medium">Full-Screen prikaz za projektor</span>
-                            </li>
-                            <li class="flex items-center gap-3">
-                                <span class="grid h-6 w-6 place-items-center rounded-full text-xs font-bold" style="background-color:var(--color-team-blue);color:var(--color-background)">✓</span>
-                                <span class="font-medium">Samodejno merjenje časa</span>
-                            </li>
-                        </ul>
+
+                        <!-- Fullscreen Feature Callout -->
+                        <div class="mt-8 rounded-xl border border-primary/40 bg-surface/80 p-6 lg:p-8 backdrop-blur">
+                            <h4 class="font-display text-2xl lg:text-3xl uppercase tracking-wider text-foreground mb-2">📺 Full-Screen Semafor Način</h4>
+                            <p class="text-base text-muted-foreground leading-relaxed">
+                                Priklopi in prikaži rezultat v živo na televiziji, projektorju ali večjem zaslonu v športni dvorani.
+                            </p>
+                        </div>
                     </div>
+
                     <div class="relative">
-                        <div class="absolute -inset-4 rounded-3xl opacity-40 blur-2xl" style="background:var(--color-team-blue)"></div>
-                        <img src="feature-scoreboard-lovable.jpg" alt="Klasičen semafor z igralci" loading="lazy" width="1200" height="912" class="relative rounded-2xl border border-border shadow-2xl" style="box-shadow:var(--shadow-glow-blue)"/>
+                        <div class="absolute -inset-4 rounded-3xl opacity-40 blur-2xl style='background:var(--primary)'"></div>
+                        <img src="kodakick-live-scoreboard.webp" alt="KodaKick semafor v živo ob igrišču" loading="lazy" width="1200" height="912" class="relative rounded-2xl border border-border shadow-2xl w-full" style="box-shadow:var(--shadow-glow)" />
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Stats Section -->
+        <!-- Section 4: Statistics (Statistika) -->
         <section id="stats" class="border-t border-border py-24 md:py-32">
             <div class="mx-auto max-w-7xl px-6">
                 <div class="grid items-center gap-12 md:gap-20 lg:grid-cols-2">
                     <div>
                         <div class="mb-6 flex items-center gap-4">
-                            <span class="font-display text-6xl tabular-nums" style="color:var(--color-team-orange)">03</span>
-                            <span class="text-xs font-semibold uppercase tracking-[0.3em] text-muted-foreground">Analitika in lestvica</span>
+                            <span class="font-display text-5xl tabular-nums text-primary">03</span>
+                            <span class="text-sm font-semibold uppercase tracking-[0.3em] text-primary">Analitika in lestvica</span>
                         </div>
-                        <h2 class="font-display text-5xl uppercase leading-none md:text-6xl">Trenutna in sezonska statistika</h2>
-                        <p class="mt-4 text-xl font-semibold" style="color:var(--color-team-orange)">Od igralca tekme do legende sezone</p>
-                        <p class="mt-6 text-lg leading-relaxed text-muted-foreground">
-                            Zabeležite celotno zgodovino vaših terminov. Preglejte podrobno statistiko za trenutni termin ali pa preverite dolgoročno lestvico strelcev in zmagovalcev.
+                        <h2 class="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl uppercase leading-none tracking-tight">Vsaka tekma nekaj šteje.</h2>
+                        <p class="mt-6 text-xl md:text-2xl font-semibold text-primary leading-snug">KodaKick iz posameznih terminov sestavi zgodbo cele sezone.</p>
+                        <p class="mt-4 text-base md:text-lg leading-relaxed text-muted-foreground">
+                            Zabeležite celotno zgodovino vaših rekreacijskih terminov. Preglejte podrobno statistiko zmag, zadetkov, asistenc, MVP igralcev in dolgoročno sezonsko lestvico.
                         </p>
-                        <ul class="mt-8 space-y-3">
+                        <ul class="mt-8 space-y-4">
                             <li class="flex items-center gap-3">
-                                <span class="grid h-6 w-6 place-items-center rounded-full text-xs font-bold" style="background-color:var(--color-team-orange);color:var(--color-background)">✓</span>
-                                <span class="font-medium">Trenutni termin</span>
+                                <span class="grid h-6 w-6 place-items-center rounded-full text-xs font-bold text-background bg-primary shrink-0">✓</span>
+                                <span class="text-base md:text-lg font-medium text-foreground">Lestvica strelcev, asistenc in zmagovalcev</span>
                             </li>
                             <li class="flex items-center gap-3">
-                                <span class="grid h-6 w-6 place-items-center rounded-full text-xs font-bold" style="background-color:var(--color-team-orange);color:var(--color-background)">✓</span>
-                                <span class="font-medium">Statistika sezone</span>
+                                <span class="grid h-6 w-6 place-items-center rounded-full text-xs font-bold text-background bg-primary shrink-0">✓</span>
+                                <span class="text-base md:text-lg font-medium text-foreground">Osebna forma in odstotek zmag igralcev</span>
                             </li>
                             <li class="flex items-center gap-3">
-                                <span class="grid h-6 w-6 place-items-center rounded-full text-xs font-bold" style="background-color:var(--color-team-orange);color:var(--color-background)">✓</span>
-                                <span class="font-medium">Lestvica strelcev in zmagovalcev</span>
+                                <span class="grid h-6 w-6 place-items-center rounded-full text-xs font-bold text-background bg-primary shrink-0">✓</span>
+                                <span class="text-base md:text-lg font-medium text-foreground">Zgodovina vseh odigranih terminov</span>
                             </li>
                         </ul>
                     </div>
+
                     <div class="relative">
-                        <div class="absolute -inset-4 rounded-3xl opacity-40 blur-2xl" style="background:var(--color-team-orange)"></div>
-                        <img src="feature-stats-lovable.jpg" alt="Statistika sezone" loading="lazy" width="1200" height="912" class="relative rounded-2xl border border-border shadow-2xl" style="box-shadow:var(--shadow-glow)"/>
+                        <div class="absolute -inset-4 rounded-3xl opacity-40 blur-2xl style='background:var(--primary)'"></div>
+                        <img src="kodakick-player-statistics.webp" alt="KodaKick statistika sezone in lestvica igralcev" loading="lazy" width="1200" height="912" class="relative rounded-2xl border border-border shadow-2xl w-full" style="box-shadow:var(--shadow-glow)" />
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- CTA Section -->
-        <section class="relative overflow-hidden py-32">
+        <!-- Section 5: Target Contexts (Prilagodljivost - Spacious 3x2 Grid) -->
+        <section id="for-who" class="border-t border-border py-24 md:py-32">
+            <div class="mx-auto max-w-7xl px-6">
+                <div class="text-center max-w-4xl mx-auto mb-16 md:mb-20">
+                    <p class="text-sm font-semibold uppercase tracking-[0.3em] text-primary mb-3">Prilagodljivost</p>
+                    <h2 class="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl uppercase leading-none tracking-tight">Narejeno za pravi rekreativni nogomet</h2>
+                    <p class="mt-6 text-xl md:text-2xl text-muted-foreground leading-relaxed">Ne glede na format igre ali velikost skupine – KodaKick poskrbi za brezhibno organizacijo.</p>
+                </div>
+
+                <!-- Spacious Responsive 3x2 Grid with Generous Room -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Row 1, Col 1 -->
+                    <div class="rounded-2xl border border-border bg-surface/50 p-8 lg:p-9 backdrop-blur hover:bg-surface transition-all hover:-translate-y-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="text-3xl lg:text-4xl mb-4">⚽</div>
+                            <h3 class="font-display text-2xl lg:text-3xl uppercase tracking-wider text-foreground mb-3">Tedenske rekreacije</h3>
+                            <p class="text-base text-muted-foreground leading-relaxed">Idealno za prijateljske skupine, ki se tedensko zbirajo v dvorani ali na zunanjem igrišču.</p>
+                        </div>
+                    </div>
+
+                    <!-- Row 1, Col 2 -->
+                    <div class="rounded-2xl border border-border bg-surface/50 p-8 lg:p-9 backdrop-blur hover:bg-surface transition-all hover:-translate-y-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="text-3xl lg:text-4xl mb-4">🏆</div>
+                            <h3 class="font-display text-2xl lg:text-3xl uppercase tracking-wider text-foreground mb-3">Futsal ekipe</h3>
+                            <p class="text-base text-muted-foreground leading-relaxed">Hitra dvoranska igra z natančnim merjenjem časa in spremljanjem vsakega zadetka.</p>
+                        </div>
+                    </div>
+
+                    <!-- Row 1, Col 3 -->
+                    <div class="rounded-2xl border border-border bg-surface/50 p-8 lg:p-9 backdrop-blur hover:bg-surface transition-all hover:-translate-y-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="text-3xl lg:text-4xl mb-4">🔢</div>
+                            <h3 class="font-display text-2xl lg:text-3xl uppercase tracking-wider text-foreground mb-3">5v5 / 6v6 / 7v7</h3>
+                            <p class="text-base text-muted-foreground leading-relaxed">Popolna prilagodljivost številu igralcev na terminih raznovrstnih dimenzij.</p>
+                        </div>
+                    </div>
+
+                    <!-- Row 2, Col 1 -->
+                    <div class="rounded-2xl border border-border bg-surface/50 p-8 lg:p-9 backdrop-blur hover:bg-surface transition-all hover:-translate-y-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="text-3xl lg:text-4xl mb-4">🏢</div>
+                            <h3 class="font-display text-2xl lg:text-3xl uppercase tracking-wider text-foreground mb-3">Podjetniški nogomet</h3>
+                            <p class="text-base text-muted-foreground leading-relaxed">Organizacija internih tekmovanj in teambuilding terminov za sodelavce.</p>
+                        </div>
+                    </div>
+
+                    <!-- Row 2, Col 2 -->
+                    <div class="rounded-2xl border border-border bg-surface/50 p-8 lg:p-9 backdrop-blur hover:bg-surface transition-all hover:-translate-y-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="text-3xl lg:text-4xl mb-4">👥</div>
+                            <h3 class="font-display text-2xl lg:text-3xl uppercase tracking-wider text-foreground mb-3">Športna društva</h3>
+                            <p class="text-base text-muted-foreground leading-relaxed">Enostavno vodenje več skupin in sledenje celotni sezonski analitiki.</p>
+                        </div>
+                    </div>
+
+                    <!-- Row 2, Col 3 -->
+                    <div class="rounded-2xl border border-border bg-surface/50 p-8 lg:p-9 backdrop-blur hover:bg-surface transition-all hover:-translate-y-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="text-3xl lg:text-4xl mb-4">🥇</div>
+                            <h3 class="font-display text-2xl lg:text-3xl uppercase tracking-wider text-foreground mb-3">Manjše rekreativne lige</h3>
+                            <p class="text-base text-muted-foreground leading-relaxed">Transparentno spremljanje lestvice in strelcev za lokalne skupine.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Pricing (Cenovni Model) -->
+        <section id="pricing" class="border-t border-border py-24 md:py-28">
+            <div class="mx-auto max-w-4xl px-6 text-center">
+                <p class="text-sm font-semibold uppercase tracking-[0.3em] text-primary mb-3">Cenovni Model</p>
+                <h2 class="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl uppercase leading-none tracking-tight mb-6">Začni uporabljati KodaKick brezplačno.</h2>
+                <p class="text-lg md:text-2xl text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-8">
+                    KodaKick je trenutno brezplačen za rekreativne skupine. Brez skritih stroškov ali dvomljivih omejitev pri organizaciji vaših terminov.
+                </p>
+                <div class="inline-flex items-center gap-3 rounded-full border border-primary/40 bg-surface/80 px-6 py-2.5 text-sm font-semibold uppercase tracking-widest text-primary backdrop-blur">
+                    <span>✓ Brezplačen dostop do AI selektorja in semaforja</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 7: FAQ Accordion -->
+        <section id="faq" class="border-t border-border py-24 md:py-32">
+            <div class="mx-auto max-w-4xl px-6">
+                <div class="text-center mb-16">
+                    <p class="text-sm font-semibold uppercase tracking-[0.3em] text-primary mb-3">FAQ</p>
+                    <h2 class="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl uppercase leading-none tracking-tight">Pogosta vprašanja</h2>
+                    <p class="mt-4 text-xl md:text-2xl text-muted-foreground">Vse, kar morate vedeti o delovanju aplikacije KodaKick.</p>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- Q1 -->
+                    <div class="faq-item rounded-xl border border-border bg-surface/50 overflow-hidden backdrop-blur">
+                        <button class="faq-trigger flex w-full items-center justify-between p-6 text-left font-display text-2xl uppercase tracking-wider text-foreground hover:text-primary transition-colors">
+                            <span>Ali morajo KodaKick uporabljati vsi igralci?</span>
+                            <span class="faq-icon font-mono text-2xl text-primary transition-transform">+</span>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-6 text-base text-muted-foreground leading-relaxed border-t border-border/40 pt-4">
+                            Ne. Za delovanje zadostuje, da aplikacijo na telefonu uporablja organizator termina, ki označi prisotne ter vodi rezultat ob igrišču. Ostali igralci si lahko rezultate in lestvico ogledajo naknadno.
+                        </div>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="faq-item rounded-xl border border-border bg-surface/50 overflow-hidden backdrop-blur">
+                        <button class="faq-trigger flex w-full items-center justify-between p-6 text-left font-display text-2xl uppercase tracking-wider text-foreground hover:text-primary transition-colors">
+                            <span>Kako KodaKick sestavi uravnotežene ekipe?</span>
+                            <span class="faq-icon font-mono text-2xl text-primary transition-transform">+</span>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-6 text-base text-muted-foreground leading-relaxed border-t border-border/40 pt-4">
+                            AI algoritem analizira podatke o moči posameznih igralcev ter njihovo preteklo uspešnost. Na podlagi tega v sekundi zgenerira dve izenačeni moštvi. Organizator lahko ocene igralcev po potrebi tudi ročno prilagaja.
+                        </div>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="faq-item rounded-xl border border-border bg-surface/50 overflow-hidden backdrop-blur">
+                        <button class="faq-trigger flex w-full items-center justify-between p-6 text-left font-display text-2xl uppercase tracking-wider text-foreground hover:text-primary transition-colors">
+                            <span>Koliko igralcev lahko dodam v sistem?</span>
+                            <span class="faq-icon font-mono text-2xl text-primary transition-transform">+</span>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-6 text-base text-muted-foreground leading-relaxed border-t border-border/40 pt-4">
+                            Število igralcev v vaši skupini ni omejeno. Dodate lahko poljubno število članov in za vsak posamezen termin preprosto označite tiste, ki so potrdili udeležbo.
+                        </div>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div class="faq-item rounded-xl border border-border bg-surface/50 overflow-hidden backdrop-blur">
+                        <button class="faq-trigger flex w-full items-center justify-between p-6 text-left font-display text-2xl uppercase tracking-wider text-foreground hover:text-primary transition-colors">
+                            <span>Ali lahko uporabljam KodaKick za 5v5, 6v6 ali 7v7?</span>
+                            <span class="faq-icon font-mono text-2xl text-primary transition-transform">+</span>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-6 text-base text-muted-foreground leading-relaxed border-t border-border/40 pt-4">
+                            Da. KodaKick podpira vse formate rekreativnega nogometa in futsala, ne glede na to, ali igrate 4v4, 5v5, 6v6 ali 7v7 na manjših ali večjih igriščih.
+                        </div>
+                    </div>
+
+                    <!-- Q5 -->
+                    <div class="faq-item rounded-xl border border-border bg-surface/50 overflow-hidden backdrop-blur">
+                        <button class="faq-trigger flex w-full items-center justify-between p-6 text-left font-display text-2xl uppercase tracking-wider text-foreground hover:text-primary transition-colors">
+                            <span>Ali KodaKick deluje brez internetne povezave?</span>
+                            <span class="faq-icon font-mono text-2xl text-primary transition-transform">+</span>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-6 text-base text-muted-foreground leading-relaxed border-t border-border/40 pt-4">
+                            Aplikacija zahteva internetno povezavo za sinhronizacijo podatkov in AI obdelavo. Zaradi optimizirane kode pa porabi izjemno malo mobilnih podatkov.
+                        </div>
+                    </div>
+
+                    <!-- Q6 -->
+                    <div class="faq-item rounded-xl border border-border bg-surface/50 overflow-hidden backdrop-blur">
+                        <button class="faq-trigger flex w-full items-center justify-between p-6 text-left font-display text-2xl uppercase tracking-wider text-foreground hover:text-primary transition-colors">
+                            <span>Ali je KodaKick brezplačen?</span>
+                            <span class="faq-icon font-mono text-2xl text-primary transition-transform">+</span>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-6 text-base text-muted-foreground leading-relaxed border-t border-border/40 pt-4">
+                            Da, KodaKick je trenutno popolnoma brezplačen za vse rekreativne nogometne skupine.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA Section -->
+        <section class="relative overflow-hidden py-32 border-t border-border">
             <div class="absolute inset-0 -z-10" style="background:var(--gradient-hero)"></div>
             <div class="absolute inset-0 -z-10 bg-court-lines opacity-30"></div>
             <div class="mx-auto max-w-4xl px-6 text-center">
                 <h2 class="font-display text-5xl uppercase leading-none md:text-7xl lg:text-8xl">
                     Preizkusite aplikacijo<br/><span class="text-primary">še danes.</span>
                 </h2>
-                <p class="mx-auto mt-8 max-w-xl text-lg text-muted-foreground">
-                    KodaKick je pripravljen za vaš naslednji termin. Brezplačno zaženite prvo tekmo in dvignite organizacijo na povsem nov nivo.
+                <p class="mx-auto mt-8 max-w-xl text-lg md:text-xl text-muted-foreground">
+                    KodaKick je pripravljen za vaš naslednji termin. Brezplačno zaženite tekmo in dvignite organizacijo na povsem nov nivo.
                 </p>
-                <a href="https://app.kodakick.com" class="mt-10 inline-flex items-center gap-2 rounded-md bg-primary px-10 py-5 font-display text-2xl uppercase tracking-wider text-primary-foreground shadow-[var(--shadow-glow)] transition-transform hover:scale-105">
-                    app.kodakick.com →
-                </a>
+                <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+                    <a href="https://app.kodakick.com" data-analytics="final_cta_click" class="group inline-flex items-center gap-2 rounded-md bg-primary px-10 py-5 font-display text-2xl uppercase tracking-wider text-primary-foreground shadow-[var(--shadow-glow)] transition-transform hover:scale-105">
+                        Ustvari prvi termin <span class="transition-transform group-hover:translate-x-1">→</span>
+                    </a>
+                </div>
             </div>
         </section>
 
-        <!-- Footer -->
-        <footer class="border-t border-border py-10">
-            <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 md:flex-row">
-                <div class="flex items-center gap-2">
-                    <span class="grid h-7 w-7 place-items-center rounded-md bg-primary text-primary-foreground font-display">K</span>
-                    <span class="font-display text-xl tracking-wider">KODA<span class="text-primary">KICK</span></span>
+        <!-- Ultra-Professional 3-Column Footer -->
+        <footer class="border-t border-border/80 bg-[#070D17] pt-16 pb-12 relative overflow-hidden">
+            <!-- Subtle Radial Glow Effect -->
+            <div class="absolute inset-x-0 top-0 h-40 bg-[radial-gradient(ellipse_50%_100%_at_50%_0%,rgba(37,99,255,0.12),transparent)] pointer-events-none"></div>
+
+            <div class="mx-auto max-w-7xl px-6 relative">
+                <div class="grid gap-12 grid-cols-1 md:grid-cols-3 pb-12 border-b border-border/40">
+                    <!-- Column 1 (LEFT): IZDAJATELJ IN KONTAKT -->
+                    <div>
+                        <a href="#top" class="inline-flex items-center gap-3 group mb-4">
+                            <img src="kodakick-mark-dark-bg.png" alt="KodaKick Mark" class="h-8 w-auto object-contain transition-transform group-hover:scale-105" />
+                            <span class="font-display text-2xl tracking-wider text-white">KODA<span class="text-primary">KICK</span></span>
+                        </a>
+                        <h3 class="font-display text-sm font-semibold uppercase tracking-[0.25em] text-foreground/90 mb-4">Izdajatelj in Kontakt</h3>
+                        <div class="rounded-xl border border-border/80 bg-surface/60 p-5 space-y-2.5 text-sm text-muted-foreground backdrop-blur">
+                            <p class="font-bold text-foreground text-base">Zavod mOBILNO to go</p>
+                            <p class="text-sm text-muted-foreground">Babiči 31, 6273 Marezige, Slovenija</p>
+                            <div class="pt-3 border-t border-border/40 text-sm space-y-1.5">
+                                <p><span class="text-muted-foreground">Odgovorna oseba:</span> <strong class="text-foreground">David Kodarin</strong></p>
+                                <p><span class="text-muted-foreground">E-pošta:</span> <a href="mailto:info@kodakick.com" class="text-primary hover:underline font-semibold">info@kodakick.com</a></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 2 (CENTER): PRAVNE INFORMACIJE -->
+                    <div class="md:px-4">
+                        <h3 class="font-display text-sm font-semibold uppercase tracking-[0.25em] text-foreground/90 mb-5">Pravne Informacije</h3>
+                        <ul class="space-y-3.5 text-base text-muted-foreground">
+                            <li><a href="pogoji.html#pogoji" class="transition-colors hover:text-primary flex items-center gap-2"><span>•</span> Splošni pogoji uporabe</a></li>
+                            <li><a href="pogoji.html#zasebnost" class="transition-colors hover:text-primary flex items-center gap-2"><span>•</span> Politika zasebnosti (GDPR)</a></li>
+                            <li><a href="pogoji.html#piskotki" class="transition-colors hover:text-primary flex items-center gap-2"><span>•</span> Piškotki in varstvo podatkov</a></li>
+                            <li><a href="pogoji.html#izdajatelj" class="transition-colors hover:text-primary flex items-center gap-2"><span>•</span> Pravno obvestilo izdajatelja</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 3 (RIGHT): POVEZAVE -->
+                    <div>
+                        <h3 class="font-display text-sm font-semibold uppercase tracking-[0.25em] text-foreground/90 mb-5">Povezave</h3>
+                        <ul class="space-y-3 text-base text-muted-foreground">
+                            <li><a href="#how-it-works" class="transition-colors hover:text-primary flex items-center gap-2"><span>→</span> Kako deluje</a></li>
+                            <li><a href="#ai-selector" class="transition-colors hover:text-primary flex items-center gap-2"><span>→</span> Digitalni selektor</a></li>
+                            <li><a href="#scoreboard" class="transition-colors hover:text-primary flex items-center gap-2"><span>→</span> Semafor v živo</a></li>
+                            <li><a href="#stats" class="transition-colors hover:text-primary flex items-center gap-2"><span>→</span> Sezonska statistika</a></li>
+                            <li><a href="#for-who" class="transition-colors hover:text-primary flex items-center gap-2"><span>→</span> Za koga je app</a></li>
+                            <li class="pt-2"><a href="https://app.kodakick.com" class="inline-flex items-center gap-2 font-semibold text-primary hover:underline text-lg">Zaženi aplikacijo <span class="text-sm">↗</span></a></li>
+                        </ul>
+                    </div>
                 </div>
-                <p class="text-sm text-muted-foreground">© 2026 KodaKick. Razvito za igrišče.</p>
+
+                <!-- Bottom Copyright Bar -->
+                <div class="mt-8 flex flex-col items-center justify-between gap-4 text-xs text-muted-foreground/80 md:flex-row">
+                    <p>© 2026 KodaKick. Vse pravice pridržane. Razvito za igrišče.</p>
+                    <p class="flex items-center gap-2">
+                        <span>Izdajatelj: Zavod mOBILNO to go</span>
+                        <span>·</span>
+                        <span>Babiči 31, 6273 Marezige</span>
+                    </p>
+                </div>
             </div>
         </footer>
+
     </div>
+
+    <!-- Client Scripts -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        }
+
+        // FAQ Accordion Toggle
+        const faqTriggers = document.querySelectorAll('.faq-trigger');
+        faqTriggers.forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                const item = trigger.closest('.faq-item');
+                const content = item.querySelector('.faq-content');
+                const icon = trigger.querySelector('.faq-icon');
+                
+                const isOpen = !content.classList.contains('hidden');
+
+                // Close all FAQ items
+                document.querySelectorAll('.faq-content').forEach(c => c.classList.add('hidden'));
+                document.querySelectorAll('.faq-icon').forEach(i => i.textContent = '+');
+
+                // Toggle current if it was closed
+                if (!isOpen) {
+                    content.classList.remove('hidden');
+                    icon.textContent = '−';
+                    if (window.logAnalyticsEvent) {
+                        window.logAnalyticsEvent('faq_open', { question: trigger.textContent.trim() });
+                    }
+                }
+            });
+        });
+
+        // Analytics Helper Logger
+        window.logAnalyticsEvent = function(eventName, payload) {
+            console.log('[Analytics Event]:', eventName, payload || {});
+        };
+
+        document.querySelectorAll('[data-analytics]').forEach(el => {
+            el.addEventListener('click', () => {
+                const eventName = el.getAttribute('data-analytics');
+                window.logAnalyticsEvent(eventName, { href: el.getAttribute('href') });
+            });
+        });
+    </script>
 </body>
 </html>
