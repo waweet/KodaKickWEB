@@ -1,590 +1,1111 @@
 <!DOCTYPE html>
 <html lang="sl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KodaKick – aplikacija za rekreativni nogomet</title>
-    <meta name="description" content="Organiziraj nogometni termin, z AI sestavi uravnotežene ekipe, spremljaj rezultat v živo in vodi statistiko sezone s KodaKickom.">
-    <meta name="theme-color" content="#0A1320">
-    
-    <!-- OpenGraph & Social Metadata -->
-    <meta property="og:title" content="KodaKick – aplikacija za rekreativni nogomet">
-    <meta property="og:description" content="Nogometni termin brez WhatsApp kaosa. Prijave igralcev, AI uravnotežene ekipe, rezultat v živo in statistika sezone.">
-    <meta property="og:image" content="kodakick-horizontal-no-slogan.png">
-    <meta property="og:type" content="website">
-    <meta name="twitter:card" content="summary_large_image">
-    
-    <!-- Google Fonts: Bebas Neue and Manrope -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <link rel="stylesheet" href="styles.css">
-    
-    <!-- Favicons & Brand Icons -->
-    <link rel="icon" href="favicon.ico" sizes="any">
-    <link rel="icon" href="kodakick-mark-dark-bg.svg" type="image/svg+xml">
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-    <link rel="manifest" href="site.webmanifest">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KodaKick – aplikacija za rekreativni nogomet in futsal</title>
+<meta name="description" content="Prijave na termin, izenačene ekipe, semafor v živo, posnetki golov in lestvica sezone. Brezplačno za rekreativne skupine.">
+<meta name="theme-color" content="#0A1320">
+<link rel="canonical" href="https://www.kodakick.com/">
+
+<meta property="og:title" content="KodaKick – nogometni termin brez WhatsApp kaosa">
+<meta property="og:description" content="Prijave z enim dotikom, izenačene ekipe, semafor, posnetki golov in lestvica sezone. Vse na enem mestu.">
+<meta property="og:image" content="https://www.kodakick.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://www.kodakick.com/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sl_SI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kodakick.com/og-image.png">
+
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="kodakick-mark-dark-bg.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&display=swap">
+<style>
+html{scroll-behavior:smooth}
+section[id]{scroll-margin-top:72px}
+body{margin:0;background:#0A1320;color:#FFFFFF;font-family:'Lexend',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#7FA4FF}a:hover{color:#A9C2FF}
+details>summary{list-style:none;cursor:pointer}
+details>summary::-webkit-details-marker{display:none}
+details[open] .kk-plus{transform:rotate(45deg)}
+@keyframes kkpulse{0%{box-shadow:0 0 0 0 rgba(255,107,0,.55)}70%{box-shadow:0 0 0 10px rgba(255,107,0,0)}100%{box-shadow:0 0 0 0 rgba(255,107,0,0)}}
+@keyframes kkrec{0%,100%{opacity:1}50%{opacity:.35}}
+@media (max-width:900px){.kk-navlinks{display:none !important}}
+</style>
 </head>
-<body class="bg-background text-foreground min-h-screen">
-    <div class="min-h-screen bg-background text-foreground flex flex-col justify-between">
-        
-        <!-- Header -->
-        <header id="main-header" class="fixed top-0 z-50 w-full backdrop-blur-lg bg-background/80 border-b border-border">
-            <div id="header-container" class="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
-                <a href="#top" class="flex items-center gap-3 shrink-0">
-                    <img src="kodakick-mark-dark-bg.png" alt="KodaKick Mark" class="h-8 w-auto object-contain" />
-                    <span class="font-display text-2xl tracking-wider">KODA<span class="text-primary">KICK</span></span>
-                </a>
-                
-                <!-- Desktop Navigation -->
-                <nav class="hidden md:flex items-center gap-8">
-                    <a href="#how-it-works" class="text-base font-medium text-muted-foreground transition-colors hover:text-foreground">Kako deluje</a>
-                    <a href="#ai-selector" class="text-base font-medium text-muted-foreground transition-colors hover:text-foreground">Digitalni selektor</a>
-                    <a href="#scoreboard" class="text-base font-medium text-muted-foreground transition-colors hover:text-foreground">Funkcije</a>
-                    <a href="#for-who" class="text-base font-medium text-muted-foreground transition-colors hover:text-foreground">Za koga</a>
-                    <a href="#faq" class="text-base font-medium text-muted-foreground transition-colors hover:text-foreground">FAQ</a>
-                </nav>
+<body>
+<div style="background: #0A1320; color: #FFFFFF; font-family: 'Lexend', system-ui, sans-serif; overflow-x: clip">
 
-                <div class="hidden md:flex items-center gap-4 shrink-0">
-                    <a href="https://app.kodakick.com" data-analytics="nav_open_app_click" class="rounded-md bg-primary px-5 py-2.5 text-base font-semibold text-primary-foreground shadow-[var(--shadow-glow)] transition-transform hover:scale-105">Zaženi app</a>
-                </div>
+<!-- ========== NAVIGACIJA ========== -->
+<header style="position: sticky; top: 0; z-index: 20; background: rgba(10,19,32,0.88); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.08)">
+<nav aria-label="Glavni meni" style="max-width: 1200px; margin: 0 auto; padding: 14px clamp(16px,4vw,40px); display: flex; align-items: center; justify-content: space-between; gap: 24px">
+<a href="#top" aria-label="KodaKick – na vrh" style="display: flex; align-items: center"><img src="kodakick-logo-nav.png" alt="KodaKick" style="height: 34px; width: auto; display: block"></a>
+<div class="kk-navlinks" style="display: flex; align-items: center; gap: 28px; font-size: 15px; font-weight: 500">
+<a href="#kako-deluje" style="color: rgba(255,255,255,0.78); text-decoration: none">Kako deluje</a>
+<a href="#ekipe" style="color: rgba(255,255,255,0.78); text-decoration: none">Ekipe</a>
+<a href="#semafor" style="color: rgba(255,255,255,0.78); text-decoration: none">Semafor</a>
+<a href="#posnetki" style="color: rgba(255,255,255,0.78); text-decoration: none">Posnetki</a>
+<a href="#lestvica" style="color: rgba(255,255,255,0.78); text-decoration: none">Lestvica</a>
+<a href="#faq" style="color: rgba(255,255,255,0.78); text-decoration: none">FAQ</a>
+</div>
+<a href="https://app.kodakick.com" data-analytics="nav_open_app_click" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #2563FF; color: #FFFFFF; font-weight: 700; font-size: 15px; text-decoration: none; box-shadow: 0 0 24px rgba(37,99,255,0.35)">Zaženi app</a>
+</nav>
+</header>
 
-                <!-- Mobile Hamburger Button -->
-                <button id="mobile-menu-btn" aria-label="Odpri meni" class="md:hidden grid h-10 w-10 place-items-center rounded-lg border border-border bg-surface/50 text-foreground">
-                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-                    </svg>
-                </button>
-            </div>
+<!-- ========== HERO ========== -->
+<section id="top" style="position: relative; overflow: hidden; padding: clamp(56px,8vw,104px) 0 clamp(64px,8vw,112px)">
+<svg aria-hidden="true" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none">
+<g fill="none" stroke="rgba(255,255,255,0.055)" stroke-width="2">
+<rect x="60" y="60" width="1320" height="700" rx="6"></rect>
+<line x1="720" y1="60" x2="720" y2="760"></line>
+<circle cx="720" cy="410" r="120"></circle>
+<path d="M60 250 A170 170 0 0 1 60 570"></path>
+<path d="M1380 250 A170 170 0 0 0 1380 570"></path>
+</g>
+<circle cx="720" cy="410" r="5" fill="rgba(255,255,255,0.12)"></circle>
+</svg>
+<div aria-hidden="true" style="position: absolute; width: 720px; height: 720px; right: -160px; top: -140px; border-radius: 50%; background: radial-gradient(closest-side, rgba(37,99,255,0.28), rgba(37,99,255,0))"></div>
 
-            <!-- Mobile Menu Dropdown -->
-            <div id="mobile-menu" class="hidden border-b border-border bg-background/95 backdrop-blur-xl px-6 py-6 md:hidden">
-                <nav class="flex flex-col gap-4">
-                    <a href="#how-it-works" class="mobile-nav-link text-lg font-medium text-foreground">Kako deluje</a>
-                    <a href="#ai-selector" class="mobile-nav-link text-lg font-medium text-foreground">Digitalni selektor</a>
-                    <a href="#scoreboard" class="mobile-nav-link text-lg font-medium text-foreground">Funkcije</a>
-                    <a href="#for-who" class="mobile-nav-link text-lg font-medium text-foreground">Za koga</a>
-                    <a href="#faq" class="mobile-nav-link text-lg font-medium text-foreground">FAQ</a>
-                    <a href="https://app.kodakick.com" data-analytics="nav_open_app_click" class="mt-2 w-full rounded-md bg-primary py-3 text-center text-base font-semibold text-primary-foreground">Zaženi KodaKick</a>
-                </nav>
-            </div>
-        </header>
+<div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px,4vw,40px); display: flex; flex-wrap: wrap; align-items: center; gap: clamp(40px,5vw,72px)">
 
-        <!-- Full-Width & Full-Height Hero Section -->
-        <section id="top" class="relative isolate min-h-[90vh] flex flex-col justify-center overflow-hidden pt-32 pb-24 md:pt-40 md:pb-32">
-            <!-- Fullscreen Background Image -->
-            <div class="absolute inset-0 -z-10">
-                <img src="hero-bg-full.jpg" alt="KodaKick nogometni termin in vodenje v živo" class="h-full w-full object-cover object-right md:object-center" />
-                <div class="absolute inset-0 bg-gradient-to-r from-background/95 via-background/80 to-background/30 md:to-transparent"></div>
-                <div class="absolute inset-0 bg-gradient-to-b from-background/70 via-transparent to-background"></div>
-            </div>
+<div style="flex: 1 1 500px; min-width: 0">
+<div style="display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); font-size: 13px; font-weight: 600; letter-spacing: 0.04em; color: rgba(255,255,255,0.86)">
+<span style="width: 8px; height: 8px; border-radius: 50%; background: #FF6B00; animation: kkpulse 1.8s infinite"></span>
+Mali nogomet · Futsal · od 3v3 do 7v7
+</div>
+<h1 style="margin: 24px 0 0; font-size: clamp(40px,5.4vw,78px); line-height: 1; font-weight: 800; letter-spacing: -0.035em">Nogometni termin brez WhatsApp <span style="position: relative; white-space: nowrap; color: #FFFFFF">kaosa.<svg aria-hidden="true" viewBox="0 0 400 24" preserveAspectRatio="none" style="position: absolute; left: 0; right: 0; bottom: -10px; width: 100%; height: 16px"><path d="M4 16 C 90 4, 200 4, 396 12" fill="none" stroke="#2563FF" stroke-width="7" stroke-linecap="round"></path></svg></span></h1>
+<p style="margin: 34px 0 0; font-size: clamp(17px,1.5vw,20px); line-height: 1.6; color: rgba(255,255,255,0.76); max-width: 560px">Prijave z enim dotikom, izenačene ekipe, semafor ob igrišču in posnetek vsakega gola. Po terminu se vse samo zapiše v lestvico sezone.</p>
+<div style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 14px">
+<a href="https://app.kodakick.com" data-analytics="hero_create_match_click" style="display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 28px; border-radius: 999px; background: #2563FF; color: #FFFFFF; font-weight: 700; font-size: 17px; text-decoration: none; box-shadow: 0 10px 34px -6px rgba(37,99,255,0.6)">Ustvari prvi termin
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a href="#kako-deluje" data-analytics="hero_demo_click" style="display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 26px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.22); color: #FFFFFF; font-weight: 600; font-size: 17px; text-decoration: none">Poglej, kako deluje</a>
+</div>
+<div style="margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 14px; color: rgba(255,255,255,0.7)">
+<span style="display: inline-flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7FA4FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Brezplačno za rekreativne skupine</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7FA4FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Igralci se prijavijo tudi brez aplikacije</span>
+</div>
+</div>
 
-            <div class="mx-auto max-w-7xl px-6 w-full">
-                <div class="max-w-3xl text-left">
-                    <!-- Context Pill -->
-                    <p class="mb-6 inline-flex items-center gap-2.5 rounded-full border border-border bg-surface/80 px-4 py-1.5 text-sm font-semibold uppercase tracking-widest text-primary backdrop-blur">
-                        <span class="h-2 w-2 rounded-full bg-primary animate-pulse"></span>
-                        <span>Mali nogomet · 5v5 · 6v6 · 7v7 · Futsal</span>
-                    </p>
+<!-- Semafor v heroju -->
+<div style="flex: 1 1 460px; min-width: 0; position: relative; padding: 28px 0 40px">
+<div style="position: relative; border-radius: 28px; background: linear-gradient(180deg, #121E2F 0%, #0E1724 100%); border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 40px 90px -30px rgba(0,0,0,0.8), 0 0 0 1px rgba(37,99,255,0.12); padding: 22px 24px 20px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.6)">
+<span>Ponedeljek · 20:00 · Tekma 3/8</span>
+<span style="display: inline-flex; align-items: center; gap: 7px; color: #FFFFFF"><span style="width: 8px; height: 8px; border-radius: 50%; background: #FF3B3B; animation: kkrec 1.2s infinite"></span>Snema</span>
+</div>
+<div style="margin-top: 18px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px">
+<div style="text-align: center">
+<div style="font-size: 13px; font-weight: 800; letter-spacing: 0.16em; color: #7FA4FF">MODRI</div>
+<div style="font-size: clamp(64px,8vw,104px); font-weight: 800; line-height: 1; color: #2563FF; -webkit-text-stroke: 3px #FFFFFF; paint-order: stroke fill; font-variant-numeric: tabular-nums">3</div>
+</div>
+<div style="text-align: center">
+<div style="font-size: clamp(36px,4.4vw,54px); font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">05:12</div>
+<div style="margin: 10px auto 0; width: 120px; height: 6px; border-radius: 99px; background: rgba(255,255,255,0.1); overflow: hidden"><div style="width: 26%; height: 100%; background: #FFFFFF"></div></div>
+<div style="margin-top: 8px; font-size: 12px; color: rgba(255,255,255,0.55)">od 7:00</div>
+</div>
+<div style="text-align: center">
+<div style="font-size: 13px; font-weight: 800; letter-spacing: 0.16em; color: #FF8A3D">ORANŽNI</div>
+<div style="font-size: clamp(64px,8vw,104px); font-weight: 800; line-height: 1; color: #FF6B00; -webkit-text-stroke: 3px #FFFFFF; paint-order: stroke fill; font-variant-numeric: tabular-nums">2</div>
+</div>
+</div>
+<div style="margin-top: 20px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: rgba(37,99,255,0.14); border: 1px solid rgba(37,99,255,0.4)">
+<span style="font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.65); font-variant-numeric: tabular-nums">04:51</span>
+<span style="flex: 1; min-width: 0; font-size: 15px; font-weight: 600">Gol · Luka K. <span style="font-weight: 400; color: rgba(255,255,255,0.65)">(asist. Nejc P.)</span></span>
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #FFFFFF; background: #2563FF; padding: 6px 10px; border-radius: 99px"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M7 4.5v15l13-7.5z"></path></svg>Posnetek</span>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08)">
+<span style="font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.65); font-variant-numeric: tabular-nums">03:07</span>
+<span style="flex: 1; min-width: 0; font-size: 15px; font-weight: 600">Gol · Žan M.</span>
+<span style="font-size: 12px; font-weight: 700; color: #FF8A3D">Oranžni</span>
+</div>
+</div>
+</div>
+<!-- plavajoče značke -->
+<div style="position: absolute; left: -12px; top: -2px; display: inline-flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 14px; background: #FFFFFF; color: #0A1320; font-size: 13px; font-weight: 700; box-shadow: 0 18px 40px -12px rgba(0,0,0,0.6); transform: rotate(-3deg)">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7h14M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0z"></path></svg>
+Ekipi izenačeni (±0.1)
+</div>
+<div style="position: absolute; right: -8px; bottom: 6px; display: inline-flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 14px; background: #F5B83D; color: #1A1206; font-size: 13px; font-weight: 800; box-shadow: 0 18px 40px -12px rgba(0,0,0,0.6); transform: rotate(2.5deg)">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1206" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"></path></svg>
+Glasovanje za MVP do jutri 12:00
+</div>
+</div>
 
-                    <!-- Main H1 Proposition -->
-                    <h1 class="font-display text-5xl uppercase leading-[0.95] tracking-tight sm:text-7xl md:text-8xl lg:text-[8.5rem]">
-                        Nogometni termin<br/>
-                        <span class="text-primary">brez WhatsApp kaosa.</span>
-                    </h1>
+</div>
+</section>
 
-                    <!-- Subheadline -->
-                    <p class="mt-6 max-w-2xl text-lg md:text-2xl text-muted-foreground leading-relaxed">
-                        Prijave igralcev, AI uravnotežene ekipe, rezultat v živo in statistika sezone. Vse na enem mestu.
-                    </p>
+<!-- ========== POZNAŠ TO? ========== -->
+<section style="background: #070E18; border-top: 1px solid rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.06); padding: clamp(64px,8vw,104px) 0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px,4vw,40px); display: flex; flex-wrap: wrap; align-items: center; gap: clamp(32px,5vw,64px)">
 
-                    <!-- CTAs -->
-                    <div class="mt-10 flex flex-wrap items-center gap-4">
-                        <a href="https://app.kodakick.com" data-analytics="hero_create_match_click" class="group inline-flex items-center gap-2 rounded-md bg-primary px-8 py-4 font-display text-2xl uppercase tracking-wider text-primary-foreground shadow-[var(--shadow-glow)] transition-transform hover:scale-105">
-                            Ustvari prvi termin <span class="transition-transform group-hover:translate-x-1">→</span>
-                        </a>
-                        <a href="#how-it-works" data-analytics="hero_demo_click" class="rounded-md border border-border bg-surface/70 px-8 py-4 font-display text-2xl uppercase tracking-wider text-foreground backdrop-blur transition-colors hover:bg-surface">
-                            Poglej, kako deluje
-                        </a>
-                    </div>
+<div style="flex: 1 1 340px; min-width: 0">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #FF8A3D">Nedelja, 22:47</div>
+<h2 style="margin: 14px 0 0; font-size: clamp(32px,4.2vw,54px); line-height: 1.05; font-weight: 800; letter-spacing: -0.025em">Poznaš to?</h2>
+<p style="margin: 18px 0 0; font-size: 18px; line-height: 1.6; color: rgba(255,255,255,0.74); max-width: 440px">Sto sporočil, da izveš, koliko vas pride. Potem deset minut izbiranja ekip. Na koncu 8:1 in nihče ne ve, kdo je zabil.</p>
+</div>
 
-                    <!-- Brand Slogan Tagline -->
-                    <p class="mt-6 text-sm uppercase tracking-widest text-muted-foreground font-medium">
-                        Futsal legende se rodijo tukaj.
-                    </p>
-                </div>
-            </div>
-        </section>
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 10px; max-width: 380px">
+<div style="align-self: flex-start; max-width: 85%; padding: 10px 14px; border-radius: 16px 16px 16px 4px; background: #1E2738; font-size: 15px"><span style="display: block; font-size: 12px; font-weight: 700; color: #7FA4FF">Rok</span>Kdo pride jutri?</div>
+<div style="align-self: flex-start; max-width: 85%; padding: 10px 14px; border-radius: 16px 16px 16px 4px; background: #1E2738; font-size: 15px"><span style="display: block; font-size: 12px; font-weight: 700; color: #F5B83D">Miha</span>Jaz morda</div>
+<div style="align-self: flex-start; max-width: 85%; padding: 10px 14px; border-radius: 16px 16px 16px 4px; background: #1E2738; font-size: 15px"><span style="display: block; font-size: 12px; font-weight: 700; color: #FF8A3D">Gal</span>+1</div>
+<div style="align-self: flex-end; max-width: 85%; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: #263044; font-size: 15px">Koliko nas je??</div>
+<div style="align-self: flex-start; max-width: 85%; padding: 10px 14px; border-radius: 16px 16px 16px 4px; background: #1E2738; font-size: 15px"><span style="display: block; font-size: 12px; font-weight: 700; color: #7FA4FF">Blaž</span>Spet 8:1, ekipe niso bile fer</div>
+<div style="align-self: flex-start; max-width: 85%; padding: 10px 14px; border-radius: 16px 16px 16px 4px; background: #1E2738; font-size: 15px; opacity: 0.6"><span style="display: block; font-size: 12px; font-weight: 700; color: #F5B83D">Miha</span>Kdo ima markirke?</div>
+</div>
 
-        <!-- Section 1: How It Works (Preprost Potek - Spacious & Prominent) -->
-        <section id="how-it-works" class="border-t border-border py-24 md:py-32">
-            <div class="mx-auto max-w-7xl px-6">
-                <div class="text-center max-w-4xl mx-auto mb-16 md:mb-20">
-                    <p class="text-sm font-semibold uppercase tracking-[0.3em] text-primary mb-3">Preprost potek</p>
-                    <h2 class="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl uppercase leading-none tracking-tight">Od skupine do začetnega žvižga</h2>
-                    <p class="mt-6 text-xl md:text-2xl text-muted-foreground leading-relaxed">Trije preprosti koraki do popolno organiziranega nogometnega termina.</p>
-                </div>
+<div style="flex: 1 1 340px; min-width: 0">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #7FA4FF">S KodaKickom</div>
+<div style="margin-top: 14px; border-radius: 24px; background: #FFFFFF; color: #0A1320; padding: 24px; box-shadow: 0 30px 70px -30px rgba(37,99,255,0.6)">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+<div>
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5568">Naslednji termin</div>
+<div style="margin-top: 4px; font-size: 22px; font-weight: 800; letter-spacing: -0.01em">Ponedeljek, 20:00</div>
+</div>
+<div style="text-align: right">
+<div style="font-size: 30px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; color: #2563FF"><span id="kk-count">11</span><span style="font-size: 18px; color: #4A5568">/12</span></div>
+<div style="margin-top: 4px; font-size: 12px; font-weight: 600; color: #4A5568">pride</div>
+</div>
+</div>
+<div style="margin-top: 14px; height: 8px; border-radius: 99px; background: #E6ECF7; overflow: hidden"><div id="kk-bar" style="height: 100%; border-radius: 99px; background: #2563FF; transition: width 0.3s; width: 92%;"></div></div>
+<div style="margin-top: 10px; font-size: 14px; font-weight: 700; color: #B54700" id="kk-missing" aria-live="polite">Manjka še 1 igralec</div>
+<div style="margin-top: 18px; font-size: 13px; font-weight: 600; color: #4A5568">Tvoj odgovor</div>
+<div style="margin-top: 8px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<button type="button" data-rsvp="pridem" aria-pressed="true" style="min-height: 46px; border-radius: 12px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; background: #2563FF; color: #FFFFFF; border: 1px solid #2563FF;">Pridem</button>
+<button type="button" data-rsvp="morda" aria-pressed="false" style="min-height: 46px; border-radius: 12px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; background: #FFFFFF; color: #0A1320; border: 1px solid #C6CDD9;">Morda</button>
+<button type="button" data-rsvp="ne" aria-pressed="false" style="min-height: 46px; border-radius: 12px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; background: #FFFFFF; color: #0A1320; border: 1px solid #C6CDD9;">Ne pridem</button>
+</div>
+</div>
+</div>
 
-                <!-- Spacious Responsive Grid with Generous Card Padding -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
-                    <!-- Step 1 -->
-                    <div class="rounded-2xl border border-border bg-surface/50 p-8 lg:p-10 backdrop-blur hover:bg-surface transition-all hover:-translate-y-1 flex flex-col justify-between space-y-6">
-                        <div>
-                            <div class="font-display text-6xl lg:text-7xl text-primary/40 mb-4">01</div>
-                            <h3 class="font-display text-3xl lg:text-4xl uppercase tracking-wider text-foreground mb-4">1. Kdo igra?</h3>
-                            <p class="text-base lg:text-lg text-muted-foreground leading-relaxed">
-                                Ustvari termin in označi prijavljene igralce. Hitro dodajanje novih posameznikov brez zapletov.
-                            </p>
-                        </div>
-                    </div>
+</div>
+</section>
 
-                    <!-- Step 2 -->
-                    <div class="rounded-2xl border border-primary/60 bg-surface/80 p-8 lg:p-10 backdrop-blur shadow-[var(--shadow-glow)] flex flex-col justify-between space-y-6">
-                        <div>
-                            <div class="font-display text-6xl lg:text-7xl text-primary mb-4">02</div>
-                            <h3 class="font-display text-3xl lg:text-4xl uppercase tracking-wider text-foreground mb-4">2. KodaKick sestavi ekipi</h3>
-                            <p class="text-base lg:text-lg text-muted-foreground leading-relaxed">
-                                AI algoritem analizira moč posameznikov in v sekundi pripravi čim bolj uravnoteženo razdelitev.
-                            </p>
-                        </div>
-                    </div>
+<!-- ========== KAKO DELUJE ========== -->
+<section id="kako-deluje" style="padding: clamp(72px,9vw,120px) 0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px,4vw,40px)">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px">
+<h2 style="margin: 0; font-size: clamp(32px,4.2vw,56px); line-height: 1.05; font-weight: 800; letter-spacing: -0.025em; max-width: 720px">Od prijave do lestvice v štirih korakih</h2>
+<p style="margin: 0; font-size: 15px; color: rgba(255,255,255,0.6)">Primer večera rekreacije</p>
+</div>
 
-                    <!-- Step 3 -->
-                    <div class="rounded-2xl border border-border bg-surface/50 p-8 lg:p-10 backdrop-blur hover:bg-surface transition-all hover:-translate-y-1 flex flex-col justify-between space-y-6">
-                        <div>
-                            <div class="font-display text-6xl lg:text-7xl text-primary/40 mb-4">03</div>
-                            <h3 class="font-display text-3xl lg:text-4xl uppercase tracking-wider text-foreground mb-4">3. Začni tekmo</h3>
-                            <p class="text-base lg:text-lg text-muted-foreground leading-relaxed">
-                                Vodi rezultat, čas, gole in statistiko sezone neposredno ob igrišču ali na večjem zaslonu.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+<div style="position: relative; margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 20px">
+<div aria-hidden="true" style="position: absolute; left: 24px; right: 24px; top: 27px; border-top: 2px dashed rgba(255,255,255,0.14)"></div>
 
-        <!-- Section 2: Digital Selector (AI Team Allocation - Main Differentiator) -->
-        <section id="ai-selector" class="border-t border-border py-24 md:py-32">
-            <div class="mx-auto max-w-7xl px-6">
-                <div class="grid items-center gap-12 md:gap-20 lg:grid-cols-2">
-                    <div>
-                        <div class="mb-6 flex items-center gap-4">
-                            <span class="font-display text-5xl tabular-nums text-primary">01</span>
-                            <span class="text-sm font-semibold uppercase tracking-[0.3em] text-primary">Digitalni Selektor</span>
-                        </div>
-                        <h2 class="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl uppercase leading-none tracking-tight">
-                            Konec pregovarjanja,<br/><span class="text-primary">kdo igra s kom.</span>
-                        </h2>
-                        <p class="mt-6 text-xl md:text-2xl font-semibold text-primary leading-snug">
-                            Izberi igralce, KodaKick pa z AI sestavi čim bolj uravnoteženi ekipi glede na moč igralcev.
-                        </p>
-                        <p class="mt-4 text-base md:text-lg leading-relaxed text-muted-foreground">
-                            Brez nepotrebnega pritoževanja pred tekmo ali neenakomernih moštev. Inteligentni algoritem poskrbi za napete in izenačene tekme vse do zadnje minute.
-                        </p>
+<div style="position: relative; display: flex; flex-direction: column; gap: 16px">
+<div style="display: inline-flex; align-self: flex-start; align-items: center; height: 54px; padding: 0 18px; border-radius: 16px; background: #0A1320; border: 1px solid rgba(255,255,255,0.16); font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums">18:00</div>
+<div style="padding: 22px; border-radius: 20px; background: #101C2B; border: 1px solid rgba(255,255,255,0.08); flex: 1">
+<h3 style="margin: 0; font-size: 21px; font-weight: 700">Prijave</h3>
+<p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.72)">Povezavo do termina deliš v skupino. Igralci odgovorijo s Pridem, Morda ali Ne pridem, tudi brez aplikacije. KodaKick sproti pove, koliko igralcev še manjka.</p>
+</div>
+</div>
 
-                        <!-- Simulated AI Flow Widget -->
-                        <div class="mt-8 rounded-xl border border-border bg-surface/80 p-6 lg:p-8 shadow-lg backdrop-blur">
-                            <div class="flex items-center justify-between text-xs font-mono uppercase tracking-widest text-muted-foreground mb-3">
-                                <span>AI Algoritem</span>
-                                <span class="text-primary font-bold">12 igralcev</span>
-                            </div>
-                            <div class="flex items-center justify-between gap-2 rounded-lg bg-background/80 px-5 py-4 text-base md:text-lg font-semibold font-mono border border-border">
-                                <span>12 Igralcev</span>
-                                <span class="text-primary">→ AI analiza →</span>
-                                <span class="text-foreground"><span class="text-primary">Modri 6</span> : <span class="text-muted-foreground">Beli 6</span></span>
-                            </div>
-                            <p class="mt-4 text-sm text-muted-foreground">
-                                💡 <strong class="text-foreground">Organizatorska prilagoditev:</strong> Moč igralcev lahko organizator ročno prilagaja, sistem pa jo uporabi pri sestavljanju ekip.
-                            </p>
-                        </div>
+<div style="position: relative; display: flex; flex-direction: column; gap: 16px">
+<div style="display: inline-flex; align-self: flex-start; align-items: center; height: 54px; padding: 0 18px; border-radius: 16px; background: #0A1320; border: 1px solid rgba(255,255,255,0.16); font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums">19:55</div>
+<div style="padding: 22px; border-radius: 20px; background: #101C2B; border: 1px solid rgba(255,255,255,0.08); flex: 1">
+<h3 style="margin: 0; font-size: 21px; font-weight: 700">Ekipe</h3>
+<p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.72)">Selektor razdeli prijavljene v izenačene ekipe – dve ali več, z rezervo, kadar število ne gre na enake dele.</p>
+</div>
+</div>
 
-                        <div class="mt-10">
-                            <a href="https://app.kodakick.com" data-analytics="ai_section_cta_click" class="group inline-flex items-center gap-2 rounded-md bg-primary px-8 py-4 font-display text-2xl uppercase tracking-wider text-primary-foreground shadow-[var(--shadow-glow)] transition-transform hover:scale-105">
-                                Preizkusi AI selektorja →
-                            </a>
-                        </div>
-                    </div>
+<div style="position: relative; display: flex; flex-direction: column; gap: 16px">
+<div style="display: inline-flex; align-self: flex-start; align-items: center; height: 54px; padding: 0 18px; border-radius: 16px; background: #2563FF; font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; box-shadow: 0 0 30px rgba(37,99,255,0.45)">20:00</div>
+<div style="padding: 22px; border-radius: 20px; background: #101C2B; border: 1px solid rgba(37,99,255,0.45); flex: 1">
+<h3 style="margin: 0; font-size: 21px; font-weight: 700">Tekma</h3>
+<p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.72)">Semafor meri čas, gol in asistenco zabeležiš z dotikom na ime. Dva telefona ob avtu snemata vsak svoj gol.</p>
+</div>
+</div>
 
-                    <!-- AI Product Visual -->
-                    <div class="relative">
-                        <div class="absolute -inset-4 rounded-3xl opacity-40 blur-2xl style='background:var(--primary)'"></div>
-                        <img src="kodakick-ai-team-generator.webp" alt="KodaKick AI generator uravnoteženih nogometnih ekip" loading="lazy" width="1200" height="912" class="relative rounded-2xl border border-border shadow-2xl w-full" style="box-shadow:var(--shadow-glow)" />
-                    </div>
-                </div>
-            </div>
-        </section>
+<div style="position: relative; display: flex; flex-direction: column; gap: 16px">
+<div style="display: inline-flex; align-self: flex-start; align-items: center; height: 54px; padding: 0 18px; border-radius: 16px; background: #0A1320; border: 1px solid rgba(255,255,255,0.16); font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums">21:30</div>
+<div style="padding: 22px; border-radius: 20px; background: #101C2B; border: 1px solid rgba(255,255,255,0.08); flex: 1">
+<h3 style="margin: 0; font-size: 21px; font-weight: 700">Lestvica</h3>
+<p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.72)">Po terminu se rezultati, točke in posnetki golov zapišejo sami. Igralci glasujejo za MVP.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
 
-        <!-- Section 3: Live Scoreboard (Live Tekma) -->
-        <section id="scoreboard" class="border-t border-border py-24 md:py-32">
-            <div class="mx-auto max-w-7xl px-6">
-                <div class="grid items-center gap-12 md:gap-20 lg:grid-cols-2 lg:[&>div:first-child]:order-2">
-                    <div>
-                        <div class="mb-6 flex items-center gap-4">
-                            <span class="font-display text-5xl tabular-nums text-primary">02</span>
-                            <span class="text-sm font-semibold uppercase tracking-[0.3em] text-primary">Live Vodenje</span>
-                        </div>
-                        <h2 class="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl uppercase leading-none tracking-tight">Tekma pod nadzorom.</h2>
-                        <p class="mt-6 text-xl md:text-2xl font-semibold text-primary leading-snug">Beleženje rezultatov, časomer in strelci ob igrišču</p>
-                        <p class="mt-4 text-base md:text-lg leading-relaxed text-muted-foreground">
-                            Vodite tekmo neposredno ob igrišču. Samodejno odštevanje časa, beleženje zadetkov in asistenc ter jasen pregled stanja na tekmi.
-                        </p>
+<!-- ========== EKIPE / SELEKTOR ========== -->
+<section id="ekipe" style="padding: clamp(40px,5vw,72px) 0 clamp(72px,9vw,120px)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px,4vw,40px); display: flex; flex-wrap: wrap; align-items: center; gap: clamp(40px,5vw,72px)">
 
-                        <!-- Fullscreen Feature Callout -->
-                        <div class="mt-8 rounded-xl border border-primary/40 bg-surface/80 p-6 lg:p-8 backdrop-blur">
-                            <h4 class="font-display text-2xl lg:text-3xl uppercase tracking-wider text-foreground mb-2">📺 Full-Screen Semafor Način</h4>
-                            <p class="text-base text-muted-foreground leading-relaxed">
-                                Priklopi in prikaži rezultat v živo na televiziji, projektorju ali večjem zaslonu v športni dvorani.
-                            </p>
-                        </div>
-                    </div>
+<div style="flex: 1 1 420px; min-width: 0">
+<div style="display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #7FA4FF"><span style="color: #0A1320; background: #7FA4FF; border-radius: 6px; padding: 3px 8px; letter-spacing: 0.04em">01</span>Digitalni selektor</div>
+<h2 style="margin: 18px 0 0; font-size: clamp(32px,4.2vw,56px); line-height: 1.05; font-weight: 800; letter-spacing: -0.025em">Konec debate, kdo igra s kom.</h2>
+<p style="margin: 20px 0 0; font-size: 18px; line-height: 1.6; color: rgba(255,255,255,0.74)">Vsak teden ista zgodba: dva kapetana, deset minut izbiranja in na koncu 8:1. Selektor ekipe sestavi glede na oceno vsakega igralca in pazi, da se iste sestave ne ponavljajo.</p>
+<p style="margin: 16px 0 0; font-size: 16px; line-height: 1.6; color: rgba(255,255,255,0.74); padding: 14px 18px; border-radius: 14px; background: rgba(37,99,255,0.1)"><strong style="color: #FFFFFF">Ocene določa organizator</strong> – kot eno oceno 1–10 ali kot borbenost, hitrost in tehniko.</p>
+<h3 style="margin: 32px 0 0; font-size: 20px; font-weight: 700">Tri ekipe, rezerve in izjeme</h3>
+<p style="margin: 10px 0 0; font-size: 16px; line-height: 1.6; color: rgba(255,255,255,0.72)">Pri treh ali več ekipah izbereš menjavo. Rezervni igralec po vsaki tekmi vstopi namesto igralca poražene ekipe. Ko vas pride premalo, aplikacija ponudi igro 3v3.</p>
+<div role="group" aria-label="Menjava ekip" style="margin-top: 16px; display: inline-flex; padding: 4px; border-radius: 999px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1)">
+<button type="button" data-rot="in_order" aria-pressed="true" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 0; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; background: #FFFFFF; color: #0A1320;">Po vrsti</button>
+<button type="button" data-rot="loser_out" aria-pressed="false" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 0; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; background: transparent; color: rgba(255,255,255,0.75);">Poraženec ven</button>
+</div>
+<p id="kk-rot" aria-live="polite" style="margin: 10px 0 0; font-size: 14px; color: rgba(255,255,255,0.6)">Ekipe se menjajo po vrsti, vsi igrajo enako število tekem.</p>
+<a href="https://app.kodakick.com" data-analytics="ai_section_cta_click" style="margin-top: 28px; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; font-weight: 700; font-size: 16px; color: #7FA4FF; text-decoration: none">Preizkusi selektor
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
 
-                    <div class="relative">
-                        <div class="absolute -inset-4 rounded-3xl opacity-40 blur-2xl style='background:var(--primary)'"></div>
-                        <img src="kodakick-live-scoreboard.webp" alt="KodaKick semafor v živo ob igrišču" loading="lazy" width="1200" height="912" class="relative rounded-2xl border border-border shadow-2xl w-full" style="box-shadow:var(--shadow-glow)" />
-                    </div>
-                </div>
-            </div>
-        </section>
+<div style="flex: 1 1 480px; min-width: 0">
+<div style="border-radius: 28px; background: #101C2B; border: 1px solid rgba(255,255,255,0.1); padding: clamp(18px,2.4vw,28px)">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap">
+<div style="font-size: 14px; font-weight: 600; color: rgba(255,255,255,0.7)">13 prijavljenih → 2 ekipi + 1 rezerva</div>
+<div style="display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; background: rgba(22,163,74,0.16); color: #6EE7A0; font-size: 13px; font-weight: 700">
+<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>izenačeno (±0.1)</div>
+</div>
+<div style="margin-top: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
 
-        <!-- Section 4: Statistics (Statistika) -->
-        <section id="stats" class="border-t border-border py-24 md:py-32">
-            <div class="mx-auto max-w-7xl px-6">
-                <div class="grid items-center gap-12 md:gap-20 lg:grid-cols-2">
-                    <div>
-                        <div class="mb-6 flex items-center gap-4">
-                            <span class="font-display text-5xl tabular-nums text-primary">03</span>
-                            <span class="text-sm font-semibold uppercase tracking-[0.3em] text-primary">Analitika in lestvica</span>
-                        </div>
-                        <h2 class="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl uppercase leading-none tracking-tight">Vsaka tekma nekaj šteje.</h2>
-                        <p class="mt-6 text-xl md:text-2xl font-semibold text-primary leading-snug">KodaKick iz posameznih terminov sestavi zgodbo cele sezone.</p>
-                        <p class="mt-4 text-base md:text-lg leading-relaxed text-muted-foreground">
-                            Zabeležite celotno zgodovino vaših rekreacijskih terminov. Preglejte podrobno statistiko zmag, zadetkov, asistenc, MVP igralcev in dolgoročno sezonsko lestvico.
-                        </p>
-                        <ul class="mt-8 space-y-4">
-                            <li class="flex items-center gap-3">
-                                <span class="grid h-6 w-6 place-items-center rounded-full text-xs font-bold text-background bg-primary shrink-0">✓</span>
-                                <span class="text-base md:text-lg font-medium text-foreground">Lestvica strelcev, asistenc in zmagovalcev</span>
-                            </li>
-                            <li class="flex items-center gap-3">
-                                <span class="grid h-6 w-6 place-items-center rounded-full text-xs font-bold text-background bg-primary shrink-0">✓</span>
-                                <span class="text-base md:text-lg font-medium text-foreground">Osebna forma in odstotek zmag igralcev</span>
-                            </li>
-                            <li class="flex items-center gap-3">
-                                <span class="grid h-6 w-6 place-items-center rounded-full text-xs font-bold text-background bg-primary shrink-0">✓</span>
-                                <span class="text-base md:text-lg font-medium text-foreground">Zgodovina vseh odigranih terminov</span>
-                            </li>
-                        </ul>
-                    </div>
+<div style="border-radius: 20px; background: rgba(37,99,255,0.1); border: 1px solid rgba(37,99,255,0.35); padding: 14px">
+<div style="display: flex; align-items: baseline; justify-content: space-between"><span style="font-size: 14px; font-weight: 800; letter-spacing: 0.14em; color: #7FA4FF">MODRI</span><span style="font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums">7.2</span></div>
+<div style="margin-top: 12px; display: flex; flex-direction: column; gap: 6px">
 
-                    <div class="relative">
-                        <div class="absolute -inset-4 rounded-3xl opacity-40 blur-2xl style='background:var(--primary)'"></div>
-                        <img src="kodakick-player-statistics.webp" alt="KodaKick statistika sezone in lestvica igralcev" loading="lazy" width="1200" height="912" class="relative rounded-2xl border border-border shadow-2xl w-full" style="box-shadow:var(--shadow-glow)" />
-                    </div>
-                </div>
-            </div>
-        </section>
+<div style="display: flex; align-items: center; gap: 10px; padding: 7px 10px 7px 7px; border-radius: 999px; background: rgba(10,19,32,0.6)">
+<span style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: #2563FF; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800">LK</span>
+<span style="flex: 1; min-width: 0; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Luka K.</span>
+<span style="font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.7); font-variant-numeric: tabular-nums">8.5</span>
+</div>
 
-        <!-- Section 5: Target Contexts (Prilagodljivost - Spacious 3x2 Grid) -->
-        <section id="for-who" class="border-t border-border py-24 md:py-32">
-            <div class="mx-auto max-w-7xl px-6">
-                <div class="text-center max-w-4xl mx-auto mb-16 md:mb-20">
-                    <p class="text-sm font-semibold uppercase tracking-[0.3em] text-primary mb-3">Prilagodljivost</p>
-                    <h2 class="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl uppercase leading-none tracking-tight">Narejeno za pravi rekreativni nogomet</h2>
-                    <p class="mt-6 text-xl md:text-2xl text-muted-foreground leading-relaxed">Ne glede na format igre ali velikost skupine – KodaKick poskrbi za brezhibno organizacijo.</p>
-                </div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 7px 10px 7px 7px; border-radius: 999px; background: rgba(10,19,32,0.6)">
+<span style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: #2563FF; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800">MR</span>
+<span style="flex: 1; min-width: 0; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Matej R.</span>
+<span style="font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.7); font-variant-numeric: tabular-nums">7.5</span>
+</div>
 
-                <!-- Spacious Responsive 3x2 Grid with Generous Room -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <!-- Row 1, Col 1 -->
-                    <div class="rounded-2xl border border-border bg-surface/50 p-8 lg:p-9 backdrop-blur hover:bg-surface transition-all hover:-translate-y-1 flex flex-col justify-between space-y-4">
-                        <div>
-                            <div class="text-3xl lg:text-4xl mb-4">⚽</div>
-                            <h3 class="font-display text-2xl lg:text-3xl uppercase tracking-wider text-foreground mb-3">Tedenske rekreacije</h3>
-                            <p class="text-base text-muted-foreground leading-relaxed">Idealno za prijateljske skupine, ki se tedensko zbirajo v dvorani ali na zunanjem igrišču.</p>
-                        </div>
-                    </div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 7px 10px 7px 7px; border-radius: 999px; background: rgba(10,19,32,0.6)">
+<span style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: #2563FF; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800">NP</span>
+<span style="flex: 1; min-width: 0; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Nejc P.</span>
+<span style="font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.7); font-variant-numeric: tabular-nums">7.5</span>
+</div>
 
-                    <!-- Row 1, Col 2 -->
-                    <div class="rounded-2xl border border-border bg-surface/50 p-8 lg:p-9 backdrop-blur hover:bg-surface transition-all hover:-translate-y-1 flex flex-col justify-between space-y-4">
-                        <div>
-                            <div class="text-3xl lg:text-4xl mb-4">🏆</div>
-                            <h3 class="font-display text-2xl lg:text-3xl uppercase tracking-wider text-foreground mb-3">Futsal ekipe</h3>
-                            <p class="text-base text-muted-foreground leading-relaxed">Hitra dvoranska igra z natančnim merjenjem časa in spremljanjem vsakega zadetka.</p>
-                        </div>
-                    </div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 7px 10px 7px 7px; border-radius: 999px; background: rgba(10,19,32,0.6)">
+<span style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: #2563FF; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800">RS</span>
+<span style="flex: 1; min-width: 0; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Rok S.</span>
+<span style="font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.7); font-variant-numeric: tabular-nums">7.0</span>
+</div>
 
-                    <!-- Row 1, Col 3 -->
-                    <div class="rounded-2xl border border-border bg-surface/50 p-8 lg:p-9 backdrop-blur hover:bg-surface transition-all hover:-translate-y-1 flex flex-col justify-between space-y-4">
-                        <div>
-                            <div class="text-3xl lg:text-4xl mb-4">🔢</div>
-                            <h3 class="font-display text-2xl lg:text-3xl uppercase tracking-wider text-foreground mb-3">5v5 / 6v6 / 7v7</h3>
-                            <p class="text-base text-muted-foreground leading-relaxed">Popolna prilagodljivost številu igralcev na terminih raznovrstnih dimenzij.</p>
-                        </div>
-                    </div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 7px 10px 7px 7px; border-radius: 999px; background: rgba(10,19,32,0.6)">
+<span style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: #2563FF; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800">JV</span>
+<span style="flex: 1; min-width: 0; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Jan V.</span>
+<span style="font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.7); font-variant-numeric: tabular-nums">6.5</span>
+</div>
 
-                    <!-- Row 2, Col 1 -->
-                    <div class="rounded-2xl border border-border bg-surface/50 p-8 lg:p-9 backdrop-blur hover:bg-surface transition-all hover:-translate-y-1 flex flex-col justify-between space-y-4">
-                        <div>
-                            <div class="text-3xl lg:text-4xl mb-4">🏢</div>
-                            <h3 class="font-display text-2xl lg:text-3xl uppercase tracking-wider text-foreground mb-3">Podjetniški nogomet</h3>
-                            <p class="text-base text-muted-foreground leading-relaxed">Organizacija internih tekmovanj in teambuilding terminov za sodelavce.</p>
-                        </div>
-                    </div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 7px 10px 7px 7px; border-radius: 999px; background: rgba(10,19,32,0.6)">
+<span style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: #2563FF; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800">TB</span>
+<span style="flex: 1; min-width: 0; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Tim B.</span>
+<span style="font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.7); font-variant-numeric: tabular-nums">6.0</span>
+</div>
 
-                    <!-- Row 2, Col 2 -->
-                    <div class="rounded-2xl border border-border bg-surface/50 p-8 lg:p-9 backdrop-blur hover:bg-surface transition-all hover:-translate-y-1 flex flex-col justify-between space-y-4">
-                        <div>
-                            <div class="text-3xl lg:text-4xl mb-4">👥</div>
-                            <h3 class="font-display text-2xl lg:text-3xl uppercase tracking-wider text-foreground mb-3">Športna društva</h3>
-                            <p class="text-base text-muted-foreground leading-relaxed">Enostavno vodenje več skupin in sledenje celotni sezonski analitiki.</p>
-                        </div>
-                    </div>
+</div>
+</div>
 
-                    <!-- Row 2, Col 3 -->
-                    <div class="rounded-2xl border border-border bg-surface/50 p-8 lg:p-9 backdrop-blur hover:bg-surface transition-all hover:-translate-y-1 flex flex-col justify-between space-y-4">
-                        <div>
-                            <div class="text-3xl lg:text-4xl mb-4">🥇</div>
-                            <h3 class="font-display text-2xl lg:text-3xl uppercase tracking-wider text-foreground mb-3">Manjše rekreativne lige</h3>
-                            <p class="text-base text-muted-foreground leading-relaxed">Transparentno spremljanje lestvice in strelcev za lokalne skupine.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+<div style="border-radius: 20px; background: rgba(255,107,0,0.1); border: 1px solid rgba(255,107,0,0.38); padding: 14px">
+<div style="display: flex; align-items: baseline; justify-content: space-between"><span style="font-size: 14px; font-weight: 800; letter-spacing: 0.14em; color: #FF8A3D">ORANŽNI</span><span style="font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums">7.1</span></div>
+<div style="margin-top: 12px; display: flex; flex-direction: column; gap: 6px">
 
-        <!-- Section 6: Pricing (Cenovni Model) -->
-        <section id="pricing" class="border-t border-border py-24 md:py-28">
-            <div class="mx-auto max-w-4xl px-6 text-center">
-                <p class="text-sm font-semibold uppercase tracking-[0.3em] text-primary mb-3">Cenovni Model</p>
-                <h2 class="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl uppercase leading-none tracking-tight mb-6">Začni uporabljati KodaKick brezplačno.</h2>
-                <p class="text-lg md:text-2xl text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-8">
-                    KodaKick je trenutno brezplačen za rekreativne skupine. Brez skritih stroškov ali dvomljivih omejitev pri organizaciji vaših terminov.
-                </p>
-                <div class="inline-flex items-center gap-3 rounded-full border border-primary/40 bg-surface/80 px-6 py-2.5 text-sm font-semibold uppercase tracking-widest text-primary backdrop-blur">
-                    <span>✓ Brezplačen dostop do AI selektorja in semaforja</span>
-                </div>
-            </div>
-        </section>
+<div style="display: flex; align-items: center; gap: 10px; padding: 7px 10px 7px 7px; border-radius: 999px; background: rgba(10,19,32,0.6)">
+<span style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: #FF6B00; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: #1A1206">ŽM</span>
+<span style="flex: 1; min-width: 0; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Žan M.</span>
+<span style="font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.7); font-variant-numeric: tabular-nums">8.0</span>
+</div>
 
-        <!-- Section 7: FAQ Accordion -->
-        <section id="faq" class="border-t border-border py-24 md:py-32">
-            <div class="mx-auto max-w-4xl px-6">
-                <div class="text-center mb-16">
-                    <p class="text-sm font-semibold uppercase tracking-[0.3em] text-primary mb-3">FAQ</p>
-                    <h2 class="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl uppercase leading-none tracking-tight">Pogosta vprašanja</h2>
-                    <p class="mt-4 text-xl md:text-2xl text-muted-foreground">Vse, kar morate vedeti o delovanju aplikacije KodaKick.</p>
-                </div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 7px 10px 7px 7px; border-radius: 999px; background: rgba(10,19,32,0.6)">
+<span style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: #FF6B00; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: #1A1206">GH</span>
+<span style="flex: 1; min-width: 0; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Gal H.</span>
+<span style="font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.7); font-variant-numeric: tabular-nums">7.5</span>
+</div>
 
-                <div class="space-y-4">
-                    <!-- Q1 -->
-                    <div class="faq-item rounded-xl border border-border bg-surface/50 overflow-hidden backdrop-blur">
-                        <button class="faq-trigger flex w-full items-center justify-between p-6 text-left font-display text-2xl uppercase tracking-wider text-foreground hover:text-primary transition-colors">
-                            <span>Ali morajo KodaKick uporabljati vsi igralci?</span>
-                            <span class="faq-icon font-mono text-2xl text-primary transition-transform">+</span>
-                        </button>
-                        <div class="faq-content hidden px-6 pb-6 text-base text-muted-foreground leading-relaxed border-t border-border/40 pt-4">
-                            Ne. Za delovanje zadostuje, da aplikacijo na telefonu uporablja organizator termina, ki označi prisotne ter vodi rezultat ob igrišču. Ostali igralci si lahko rezultate in lestvico ogledajo naknadno.
-                        </div>
-                    </div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 7px 10px 7px 7px; border-radius: 999px; background: rgba(10,19,32,0.6)">
+<span style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: #FF6B00; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: #1A1206">MT</span>
+<span style="flex: 1; min-width: 0; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Miha T.</span>
+<span style="font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.7); font-variant-numeric: tabular-nums">7.0</span>
+</div>
 
-                    <!-- Q2 -->
-                    <div class="faq-item rounded-xl border border-border bg-surface/50 overflow-hidden backdrop-blur">
-                        <button class="faq-trigger flex w-full items-center justify-between p-6 text-left font-display text-2xl uppercase tracking-wider text-foreground hover:text-primary transition-colors">
-                            <span>Kako KodaKick sestavi uravnotežene ekipe?</span>
-                            <span class="faq-icon font-mono text-2xl text-primary transition-transform">+</span>
-                        </button>
-                        <div class="faq-content hidden px-6 pb-6 text-base text-muted-foreground leading-relaxed border-t border-border/40 pt-4">
-                            AI algoritem analizira podatke o moči posameznih igralcev ter njihovo preteklo uspešnost. Na podlagi tega v sekundi zgenerira dve izenačeni moštvi. Organizator lahko ocene igralcev po potrebi tudi ročno prilagaja.
-                        </div>
-                    </div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 7px 10px 7px 7px; border-radius: 999px; background: rgba(10,19,32,0.6)">
+<span style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: #FF6B00; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: #1A1206">UD</span>
+<span style="flex: 1; min-width: 0; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Urh D.</span>
+<span style="font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.7); font-variant-numeric: tabular-nums">7.0</span>
+</div>
 
-                    <!-- Q3 -->
-                    <div class="faq-item rounded-xl border border-border bg-surface/50 overflow-hidden backdrop-blur">
-                        <button class="faq-trigger flex w-full items-center justify-between p-6 text-left font-display text-2xl uppercase tracking-wider text-foreground hover:text-primary transition-colors">
-                            <span>Koliko igralcev lahko dodam v sistem?</span>
-                            <span class="faq-icon font-mono text-2xl text-primary transition-transform">+</span>
-                        </button>
-                        <div class="faq-content hidden px-6 pb-6 text-base text-muted-foreground leading-relaxed border-t border-border/40 pt-4">
-                            Število igralcev v vaši skupini ni omejeno. Dodate lahko poljubno število članov in za vsak posamezen termin preprosto označite tiste, ki so potrdili udeležbo.
-                        </div>
-                    </div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 7px 10px 7px 7px; border-radius: 999px; background: rgba(10,19,32,0.6)">
+<span style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: #FF6B00; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: #1A1206">AL</span>
+<span style="flex: 1; min-width: 0; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Anže L.</span>
+<span style="font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.7); font-variant-numeric: tabular-nums">6.5</span>
+</div>
 
-                    <!-- Q4 -->
-                    <div class="faq-item rounded-xl border border-border bg-surface/50 overflow-hidden backdrop-blur">
-                        <button class="faq-trigger flex w-full items-center justify-between p-6 text-left font-display text-2xl uppercase tracking-wider text-foreground hover:text-primary transition-colors">
-                            <span>Ali lahko uporabljam KodaKick za 5v5, 6v6 ali 7v7?</span>
-                            <span class="faq-icon font-mono text-2xl text-primary transition-transform">+</span>
-                        </button>
-                        <div class="faq-content hidden px-6 pb-6 text-base text-muted-foreground leading-relaxed border-t border-border/40 pt-4">
-                            Da. KodaKick podpira vse formate rekreativnega nogometa in futsala, ne glede na to, ali igrate 4v4, 5v5, 6v6 ali 7v7 na manjših ali večjih igriščih.
-                        </div>
-                    </div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 7px 10px 7px 7px; border-radius: 999px; background: rgba(10,19,32,0.6)">
+<span style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: #FF6B00; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: #1A1206">BO</span>
+<span style="flex: 1; min-width: 0; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Blaž O.</span>
+<span style="font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.7); font-variant-numeric: tabular-nums">6.5</span>
+</div>
 
-                    <!-- Q5 -->
-                    <div class="faq-item rounded-xl border border-border bg-surface/50 overflow-hidden backdrop-blur">
-                        <button class="faq-trigger flex w-full items-center justify-between p-6 text-left font-display text-2xl uppercase tracking-wider text-foreground hover:text-primary transition-colors">
-                            <span>Ali KodaKick deluje brez internetne povezave?</span>
-                            <span class="faq-icon font-mono text-2xl text-primary transition-transform">+</span>
-                        </button>
-                        <div class="faq-content hidden px-6 pb-6 text-base text-muted-foreground leading-relaxed border-t border-border/40 pt-4">
-                            Aplikacija zahteva internetno povezavo za sinhronizacijo podatkov in AI obdelavo. Zaradi optimizirane kode pa porabi izjemno malo mobilnih podatkov.
-                        </div>
-                    </div>
+</div>
+</div>
+</div>
+<div style="margin-top: 14px; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; border: 1px dashed rgba(255,255,255,0.22)">
+<span style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,0.14); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800">TŠ</span>
+<span style="flex: 1; min-width: 0; font-size: 14px"><strong>Tilen Š.</strong> <span style="color: rgba(255,255,255,0.65)">· rezerva, vstopi po prvi tekmi</span></span>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13l-3-3M20 17H7l3 3"></path></svg>
+</div>
+</div>
+</div>
 
-                    <!-- Q6 -->
-                    <div class="faq-item rounded-xl border border-border bg-surface/50 overflow-hidden backdrop-blur">
-                        <button class="faq-trigger flex w-full items-center justify-between p-6 text-left font-display text-2xl uppercase tracking-wider text-foreground hover:text-primary transition-colors">
-                            <span>Ali je KodaKick brezplačen?</span>
-                            <span class="faq-icon font-mono text-2xl text-primary transition-transform">+</span>
-                        </button>
-                        <div class="faq-content hidden px-6 pb-6 text-base text-muted-foreground leading-relaxed border-t border-border/40 pt-4">
-                            Da, KodaKick je trenutno popolnoma brezplačen za vse rekreativne nogometne skupine.
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+</div>
+</section>
 
-        <!-- Final CTA Section -->
-        <section class="relative overflow-hidden py-32 border-t border-border">
-            <div class="absolute inset-0 -z-10" style="background:var(--gradient-hero)"></div>
-            <div class="absolute inset-0 -z-10 bg-court-lines opacity-30"></div>
-            <div class="mx-auto max-w-4xl px-6 text-center">
-                <h2 class="font-display text-5xl uppercase leading-none md:text-7xl lg:text-8xl">
-                    Preizkusite aplikacijo<br/><span class="text-primary">še danes.</span>
-                </h2>
-                <p class="mx-auto mt-8 max-w-xl text-lg md:text-xl text-muted-foreground">
-                    KodaKick je pripravljen za vaš naslednji termin. Brezplačno zaženite tekmo in dvignite organizacijo na povsem nov nivo.
-                </p>
-                <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
-                    <a href="https://app.kodakick.com" data-analytics="final_cta_click" class="group inline-flex items-center gap-2 rounded-md bg-primary px-10 py-5 font-display text-2xl uppercase tracking-wider text-primary-foreground shadow-[var(--shadow-glow)] transition-transform hover:scale-105">
-                        Ustvari prvi termin <span class="transition-transform group-hover:translate-x-1">→</span>
-                    </a>
-                </div>
-            </div>
-        </section>
+<!-- ========== SEMAFOR ========== -->
+<section id="semafor" style="background: #070E18; border-top: 1px solid rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.06); padding: clamp(72px,9vw,120px) 0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px,4vw,40px)">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px">
+<div style="flex: 1 1 520px; min-width: 0">
+<div style="display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #7FA4FF"><span style="color: #0A1320; background: #7FA4FF; border-radius: 6px; padding: 3px 8px; letter-spacing: 0.04em">02</span>Tekma v živo</div>
+<h2 style="margin: 18px 0 0; font-size: clamp(32px,4.2vw,56px); line-height: 1.05; font-weight: 800; letter-spacing: -0.025em">Rezultat, čas in strelci – vse ob igrišču.</h2>
+</div>
+<p style="flex: 1 1 360px; margin: 0; font-size: 17px; line-height: 1.6; color: rgba(255,255,255,0.74)">Časomer teče sam, gol in asistenco zabeležiš z dotikom na ime igralca. Napako popraviš z razveljavitvijo, zaslon med tekmo ne ugasne.</p>
+</div>
 
-        <!-- Ultra-Professional 3-Column Footer -->
-        <footer class="border-t border-border/80 bg-[#070D17] pt-16 pb-12 relative overflow-hidden">
-            <!-- Subtle Radial Glow Effect -->
-            <div class="absolute inset-x-0 top-0 h-40 bg-[radial-gradient(ellipse_50%_100%_at_50%_0%,rgba(37,99,255,0.12),transparent)] pointer-events-none"></div>
+<!-- TV semafor -->
+<div style="margin-top: 48px; border-radius: 32px; padding: 14px; background: #1A2232; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 50px 100px -40px rgba(37,99,255,0.45)">
+<div style="border-radius: 22px; background: #0A1320; padding: clamp(18px,3vw,36px); display: flex; flex-wrap: wrap; gap: clamp(20px,3vw,40px)">
 
-            <div class="mx-auto max-w-7xl px-6 relative">
-                <div class="grid gap-12 grid-cols-1 md:grid-cols-3 pb-12 border-b border-border/40">
-                    <!-- Column 1 (LEFT): IZDAJATELJ IN KONTAKT -->
-                    <div>
-                        <a href="#top" class="inline-flex items-center gap-3 group mb-4">
-                            <img src="kodakick-mark-dark-bg.png" alt="KodaKick Mark" class="h-8 w-auto object-contain transition-transform group-hover:scale-105" />
-                            <span class="font-display text-2xl tracking-wider text-white">KODA<span class="text-primary">KICK</span></span>
-                        </a>
-                        <h3 class="font-display text-sm font-semibold uppercase tracking-[0.25em] text-foreground/90 mb-4">Izdajatelj in Kontakt</h3>
-                        <div class="rounded-xl border border-border/80 bg-surface/60 p-5 space-y-2.5 text-sm text-muted-foreground backdrop-blur">
-                            <p class="font-bold text-foreground text-base">Zavod mOBILNO to go</p>
-                            <p class="text-sm text-muted-foreground">Babiči 31, 6273 Marezige, Slovenija</p>
-                            <div class="pt-3 border-t border-border/40 text-sm space-y-1.5">
-                                <p><span class="text-muted-foreground">Odgovorna oseba:</span> <strong class="text-foreground">David Kodarin</strong></p>
-                                <p><span class="text-muted-foreground">E-pošta:</span> <a href="mailto:info@kodakick.com" class="text-primary hover:underline font-semibold">info@kodakick.com</a></p>
-                            </div>
-                        </div>
-                    </div>
+<div style="flex: 3 1 420px; min-width: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px">
+<div style="font-size: clamp(64px,10vw,140px); font-weight: 800; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">06:12</div>
+<div style="display: flex; align-items: center; justify-content: center; gap: clamp(16px,3vw,40px); width: 100%">
+<div style="text-align: center">
+<div style="font-size: 14px; font-weight: 800; letter-spacing: 0.16em; color: #7FA4FF">MODRI</div>
+<div style="font-size: clamp(80px,12vw,168px); font-weight: 800; line-height: 1; color: #2563FF; -webkit-text-stroke: 4px #FFFFFF; paint-order: stroke fill; font-variant-numeric: tabular-nums">2</div>
+</div>
+<button type="button" aria-label="Ustavi uro" style="flex: none; width: clamp(64px,7vw,88px); height: clamp(64px,7vw,88px); border-radius: 50%; border: 0; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="#0A1320"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg>
+</button>
+<div style="text-align: center">
+<div style="font-size: 14px; font-weight: 800; letter-spacing: 0.16em; color: #FF8A3D">ORANŽNI</div>
+<div style="font-size: clamp(80px,12vw,168px); font-weight: 800; line-height: 1; color: #FF6B00; -webkit-text-stroke: 4px #FFFFFF; paint-order: stroke fill; font-variant-numeric: tabular-nums">2</div>
+</div>
+</div>
+</div>
 
-                    <!-- Column 2 (CENTER): PRAVNE INFORMACIJE -->
-                    <div class="md:px-4">
-                        <h3 class="font-display text-sm font-semibold uppercase tracking-[0.25em] text-foreground/90 mb-5">Pravne Informacije</h3>
-                        <ul class="space-y-3.5 text-base text-muted-foreground">
-                            <li><a href="pogoji.html#pogoji" class="transition-colors hover:text-primary flex items-center gap-2"><span>•</span> Splošni pogoji uporabe</a></li>
-                            <li><a href="pogoji.html#zasebnost" class="transition-colors hover:text-primary flex items-center gap-2"><span>•</span> Politika zasebnosti (GDPR)</a></li>
-                            <li><a href="pogoji.html#piskotki" class="transition-colors hover:text-primary flex items-center gap-2"><span>•</span> Piškotki in varstvo podatkov</a></li>
-                            <li><a href="pogoji.html#izdajatelj" class="transition-colors hover:text-primary flex items-center gap-2"><span>•</span> Pravno obvestilo izdajatelja</a></li>
-                        </ul>
-                    </div>
+<div style="flex: 2 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.7)"><span>Dotakni se strelca</span><span style="padding: 5px 10px; border-radius: 99px; background: rgba(37,99,255,0.18); color: #A9C2FF">Asistence: VKLOP</span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
 
-                    <!-- Column 3 (RIGHT): POVEZAVE -->
-                    <div>
-                        <h3 class="font-display text-sm font-semibold uppercase tracking-[0.25em] text-foreground/90 mb-5">Povezave</h3>
-                        <ul class="space-y-3 text-base text-muted-foreground">
-                            <li><a href="#how-it-works" class="transition-colors hover:text-primary flex items-center gap-2"><span>→</span> Kako deluje</a></li>
-                            <li><a href="#ai-selector" class="transition-colors hover:text-primary flex items-center gap-2"><span>→</span> Digitalni selektor</a></li>
-                            <li><a href="#scoreboard" class="transition-colors hover:text-primary flex items-center gap-2"><span>→</span> Semafor v živo</a></li>
-                            <li><a href="#stats" class="transition-colors hover:text-primary flex items-center gap-2"><span>→</span> Sezonska statistika</a></li>
-                            <li><a href="#for-who" class="transition-colors hover:text-primary flex items-center gap-2"><span>→</span> Za koga je app</a></li>
-                            <li class="pt-2"><a href="https://app.kodakick.com" class="inline-flex items-center gap-2 font-semibold text-primary hover:underline text-lg">Zaženi aplikacijo <span class="text-sm">↗</span></a></li>
-                        </ul>
-                    </div>
-                </div>
+<button type="button" style="min-height: 52px; border-radius: 14px; font-family: inherit; font-size: 15px; font-weight: 700; color: #FFFFFF; text-align: left; padding: 0 14px; cursor: default; background: rgba(37,99,255,0.16); border: 1px solid rgba(37,99,255,0.5);">Luka K.</button>
 
-                <!-- Bottom Copyright Bar -->
-                <div class="mt-8 flex flex-col items-center justify-between gap-4 text-xs text-muted-foreground/80 md:flex-row">
-                    <p>© 2026 KodaKick. Vse pravice pridržane. Razvito za igrišče.</p>
-                    <p class="flex items-center gap-2">
-                        <span>Izdajatelj: Zavod mOBILNO to go</span>
-                        <span>·</span>
-                        <span>Babiči 31, 6273 Marezige</span>
-                    </p>
-                </div>
-            </div>
-        </footer>
+<button type="button" style="min-height: 52px; border-radius: 14px; font-family: inherit; font-size: 15px; font-weight: 700; color: #FFFFFF; text-align: left; padding: 0 14px; cursor: default; background: rgba(255,107,0,0.14); border: 1px solid rgba(255,107,0,0.5);">Žan M.</button>
 
-    </div>
+<button type="button" style="min-height: 52px; border-radius: 14px; font-family: inherit; font-size: 15px; font-weight: 700; color: #FFFFFF; text-align: left; padding: 0 14px; cursor: default; background: rgba(37,99,255,0.16); border: 1px solid rgba(37,99,255,0.5);">Matej R.</button>
 
-    <!-- Client Scripts -->
-    <script>
-        // Mobile Menu Toggle
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+<button type="button" style="min-height: 52px; border-radius: 14px; font-family: inherit; font-size: 15px; font-weight: 700; color: #FFFFFF; text-align: left; padding: 0 14px; cursor: default; background: rgba(255,107,0,0.14); border: 1px solid rgba(255,107,0,0.5);">Gal H.</button>
 
-        if (mobileMenuBtn && mobileMenu) {
-            mobileMenuBtn.addEventListener('click', () => {
-                mobileMenu.classList.toggle('hidden');
-            });
-            mobileNavLinks.forEach(link => {
-                link.addEventListener('click', () => {
-                    mobileMenu.classList.add('hidden');
-                });
-            });
-        }
+<button type="button" style="min-height: 52px; border-radius: 14px; font-family: inherit; font-size: 15px; font-weight: 700; color: #FFFFFF; text-align: left; padding: 0 14px; cursor: default; background: rgba(37,99,255,0.16); border: 1px solid rgba(37,99,255,0.5);">Nejc P.</button>
 
-        // FAQ Accordion Toggle
-        const faqTriggers = document.querySelectorAll('.faq-trigger');
-        faqTriggers.forEach(trigger => {
-            trigger.addEventListener('click', () => {
-                const item = trigger.closest('.faq-item');
-                const content = item.querySelector('.faq-content');
-                const icon = trigger.querySelector('.faq-icon');
-                
-                const isOpen = !content.classList.contains('hidden');
+<button type="button" style="min-height: 52px; border-radius: 14px; font-family: inherit; font-size: 15px; font-weight: 700; color: #FFFFFF; text-align: left; padding: 0 14px; cursor: default; background: rgba(255,107,0,0.14); border: 1px solid rgba(255,107,0,0.5);">Miha T.</button>
 
-                // Close all FAQ items
-                document.querySelectorAll('.faq-content').forEach(c => c.classList.add('hidden'));
-                document.querySelectorAll('.faq-icon').forEach(i => i.textContent = '+');
+<button type="button" style="min-height: 52px; border-radius: 14px; font-family: inherit; font-size: 15px; font-weight: 700; color: #FFFFFF; text-align: left; padding: 0 14px; cursor: default; background: rgba(37,99,255,0.16); border: 1px solid rgba(37,99,255,0.5);">Rok S.</button>
 
-                // Toggle current if it was closed
-                if (!isOpen) {
-                    content.classList.remove('hidden');
-                    icon.textContent = '−';
-                    if (window.logAnalyticsEvent) {
-                        window.logAnalyticsEvent('faq_open', { question: trigger.textContent.trim() });
-                    }
-                }
-            });
-        });
+<button type="button" style="min-height: 52px; border-radius: 14px; font-family: inherit; font-size: 15px; font-weight: 700; color: #FFFFFF; text-align: left; padding: 0 14px; cursor: default; background: rgba(255,107,0,0.14); border: 1px solid rgba(255,107,0,0.5);">Urh D.</button>
 
-        // Analytics Helper Logger
-        window.logAnalyticsEvent = function(eventName, payload) {
-            console.log('[Analytics Event]:', eventName, payload || {});
-        };
+<button type="button" style="min-height: 52px; border-radius: 14px; font-family: inherit; font-size: 15px; font-weight: 700; color: #FFFFFF; text-align: left; padding: 0 14px; cursor: default; background: rgba(37,99,255,0.16); border: 1px solid rgba(37,99,255,0.5);">Jan V.</button>
 
-        document.querySelectorAll('[data-analytics]').forEach(el => {
-            el.addEventListener('click', () => {
-                const eventName = el.getAttribute('data-analytics');
-                window.logAnalyticsEvent(eventName, { href: el.getAttribute('href') });
-            });
-        });
-    </script>
+<button type="button" style="min-height: 52px; border-radius: 14px; font-family: inherit; font-size: 15px; font-weight: 700; color: #FFFFFF; text-align: left; padding: 0 14px; cursor: default; background: rgba(255,107,0,0.14); border: 1px solid rgba(255,107,0,0.5);">Anže L.</button>
+
+</div>
+<div style="display: flex; gap: 8px">
+<button type="button" style="flex: 1; min-height: 44px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.18); background: transparent; color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 600">Razveljavi zadnji gol</button>
+<button type="button" style="flex: 1; min-height: 44px; border-radius: 12px; border: 0; background: #2563FF; color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 700">Čez cel zaslon</button>
+</div>
+</div>
+
+</div>
+</div>
+
+<div style="margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px">
+<div style="padding: 22px; border-radius: 20px; background: #101C2B; border: 1px solid rgba(255,255,255,0.08)">
+<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7FA4FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
+<h3 style="margin: 14px 0 0; font-size: 18px; font-weight: 700">Semafor na velikem zaslonu</h3>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.72)">Rezultat in čas prikaži čez cel zaslon na tablici, televiziji ali projektorju v dvorani.</p>
+</div>
+<div style="padding: 22px; border-radius: 20px; background: #101C2B; border: 1px solid rgba(255,255,255,0.08)">
+<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7FA4FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path></svg>
+<h3 style="margin: 14px 0 0; font-size: 18px; font-weight: 700">Napaka? En dotik nazaj</h3>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.72)">Napačen strelec se popravi z razveljavitvijo zadnjega gola, brez brisanja tekme.</p>
+</div>
+<div style="padding: 22px; border-radius: 20px; background: #101C2B; border: 1px solid rgba(255,255,255,0.08)">
+<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7FA4FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+<h3 style="margin: 14px 0 0; font-size: 18px; font-weight: 700">Zaslon ne ugasne</h3>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.72)">Telefon ostane prižgan ves čas tekme, tudi ko ga nihče ne drži.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ========== POSNETKI GOLOV ========== -->
+<section id="posnetki" style="padding: clamp(72px,9vw,120px) 0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px,4vw,40px)">
+<div style="max-width: 760px">
+<div style="display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #7FA4FF"><span style="color: #0A1320; background: #7FA4FF; border-radius: 6px; padding: 3px 8px; letter-spacing: 0.04em">03</span>Posnetki golov</div>
+<h2 style="margin: 18px 0 0; font-size: clamp(40px,6vw,80px); line-height: 1; font-weight: 800; letter-spacing: -0.03em">Vsak gol<br>na posnetku.</h2>
+<p style="margin: 22px 0 0; font-size: 18px; line-height: 1.6; color: rgba(255,255,255,0.74)">Dva telefona postaviš ob avtu, na sredino igrišča. Vsak je obrnjen proti svojemu golu. Ko na semaforju zabeležiš gol, si KodaKick zapomni trenutek, po tekmi pa iz posnetka sam izreže gol.</p>
+</div>
+
+<!-- postavitev kamer -->
+<div style="margin-top: 48px; border-radius: 28px; background: #101C2B; border: 1px solid rgba(255,255,255,0.08); padding: clamp(16px,2.6vw,32px)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.65)">Postavitev kamer · pogled od zgoraj</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13px; font-weight: 600">
+<span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #FF6B00"></span>Kamera A · levi gol</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #2563FF"></span>Kamera B · desni gol</span>
+</div>
+</div>
+<svg role="img" aria-label="Futsal igrišče od zgoraj. Dva telefona stojita ob avtu na sredinski črti. Kamera A snema levi gol, kamera B desni gol." viewBox="0 0 1000 600" style="display: block; width: 100%; height: auto; margin-top: 18px">
+<rect x="40" y="40" width="920" height="460" rx="4" fill="#0D2A22"></rect>
+<g fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="3">
+<rect x="40" y="40" width="920" height="460" rx="4"></rect>
+<line x1="500" y1="40" x2="500" y2="500"></line>
+<circle cx="500" cy="270" r="69"></circle>
+<path d="M40 97.5 A138 138 0 0 1 178 235.5 L178 304.5 A138 138 0 0 1 40 442.5"></path>
+<path d="M960 97.5 A138 138 0 0 0 822 235.5 L822 304.5 A138 138 0 0 0 960 442.5"></path>
+</g>
+<g fill="rgba(255,255,255,0.08)" stroke="#FFFFFF" stroke-width="3">
+<rect x="16" y="235.5" width="24" height="69"></rect>
+<rect x="960" y="235.5" width="24" height="69"></rect>
+</g>
+<circle cx="500" cy="270" r="5" fill="rgba(255,255,255,0.7)"></circle>
+<polygon points="486,532 8,24 8,516" fill="rgba(255,107,0,0.18)" stroke="#FF6B00" stroke-width="2" stroke-dasharray="8 6"></polygon>
+<polygon points="514,532 992,24 992,516" fill="rgba(37,99,255,0.2)" stroke="#2563FF" stroke-width="2" stroke-dasharray="8 6"></polygon>
+<g>
+<rect x="468" y="520" width="26" height="40" rx="6" fill="#FF6B00" stroke="#FFFFFF" stroke-width="2.5"></rect>
+<circle cx="481" cy="530" r="4" fill="#1A1206"></circle>
+<rect x="506" y="520" width="26" height="40" rx="6" fill="#2563FF" stroke="#FFFFFF" stroke-width="2.5"></rect>
+<circle cx="519" cy="530" r="4" fill="#0A1320"></circle>
+</g>
+<text x="440" y="550" text-anchor="end" fill="#FF8A3D" font-family="Lexend, sans-serif" font-size="22" font-weight="800">A</text>
+<text x="560" y="550" fill="#7FA4FF" font-family="Lexend, sans-serif" font-size="22" font-weight="800">B</text>
+<text x="500" y="588" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-family="Lexend, sans-serif" font-size="17" font-weight="600">ob avtu, na sredinski črti</text>
+</svg>
+<div style="margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px">
+<div style="display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 16px; background: rgba(255,255,255,0.04)">
+<span style="flex: none; width: 40px; height: 40px; border-radius: 12px; background: rgba(255,59,59,0.14); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2"></rect><path d="M15.5 10.5l6-3.5v10l-6-3.5"></path></svg></span>
+<span style="font-size: 15px; line-height: 1.45"><strong>1 · Kameri snemata</strong><br><span style="color: rgba(255,255,255,0.7)">vsaka svojo polovico</span></span>
+</div>
+<div style="display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 16px; background: rgba(255,255,255,0.04)">
+<span style="flex: none; width: 40px; height: 40px; border-radius: 12px; background: rgba(37,99,255,0.16); display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; color: #A9C2FF">+1</span>
+<span style="font-size: 15px; line-height: 1.45"><strong>2 · Gol na semaforju</strong><br><span style="color: rgba(255,255,255,0.7)">zabeležiš ga kot vedno</span></span>
+</div>
+<div style="display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 16px; background: #2563FF">
+<span style="flex: none; width: 40px; height: 40px; border-radius: 12px; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"></path></svg></span>
+<span style="font-size: 15px; line-height: 1.45"><strong>3 · Izrez gola</strong><br>čaka v galeriji termina</span>
+</div>
+</div>
+</div>
+
+<!-- galerija -->
+<div style="margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 14px">
+
+<div style="border-radius: 18px; overflow: hidden; background: #101C2B; border: 1px solid rgba(255,255,255,0.08)">
+<div style="position: relative; aspect-ratio: 16 / 9; background: linear-gradient(160deg, #13244A, #0E1724);">
+<svg aria-hidden="true" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<g transform="translate(320,0) scale(-1,1)">
+<polygon points="0,96 320,58 320,180 0,150" fill="rgba(13,42,34,0.85)"></polygon>
+<g fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2">
+<path d="M0 96 L320 58"></path>
+<path d="M0 150 L320 180"></path>
+<path d="M300 60 L300 178"></path>
+<path d="M22 94 Q95 108 72 150" stroke="rgba(255,255,255,0.28)"></path>
+</g>
+<path d="M10 128 L10 106 L36 110 L36 132" fill="rgba(255,255,255,0.08)" stroke="#FFFFFF" stroke-width="2.5"></path>
+<path d="M14 113 L32 116 M14 120 L32 123 M19 108 L19 130 M27 109 L27 131" stroke="rgba(255,255,255,0.25)" stroke-width="1"></path>
+<circle cx="44" cy="122" r="5" fill="#FFFFFF"></circle>
+</g>
+</svg>
+<span style="position: absolute; left: 10px; top: 10px; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; background: #2563FF; color: #FFFFFF;">KAMERA B</span>
+<span style="position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 54px; height: 54px; border-radius: 50%; background: rgba(10,19,32,0.72); border: 1px solid rgba(255,255,255,0.3); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M8 5v14l11-7z"></path></svg></span>
+<span style="position: absolute; right: 10px; bottom: 10px; padding: 3px 8px; border-radius: 6px; background: rgba(10,19,32,0.8); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums">0:12</span>
+</div>
+<div style="padding: 12px 14px; display: flex; align-items: center; gap: 10px">
+<span style="flex: none; width: 10px; height: 10px; border-radius: 50%; background: #2563FF;"></span>
+<span style="flex: 1; min-width: 0; font-size: 14px; font-weight: 600">Luka K.</span>
+<span style="font-size: 12px; color: rgba(255,255,255,0.6); font-variant-numeric: tabular-nums">Tekma 1 · 02:14</span>
+</div>
+</div>
+
+<div style="border-radius: 18px; overflow: hidden; background: #101C2B; border: 1px solid rgba(255,255,255,0.08)">
+<div style="position: relative; aspect-ratio: 16 / 9; background: linear-gradient(160deg, #3A2010, #0E1724);">
+<svg aria-hidden="true" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<g transform="translate(0,0)">
+<polygon points="0,96 320,58 320,180 0,150" fill="rgba(13,42,34,0.85)"></polygon>
+<g fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2">
+<path d="M0 96 L320 58"></path>
+<path d="M0 150 L320 180"></path>
+<path d="M300 60 L300 178"></path>
+<path d="M22 94 Q95 108 72 150" stroke="rgba(255,255,255,0.28)"></path>
+</g>
+<path d="M10 128 L10 106 L36 110 L36 132" fill="rgba(255,255,255,0.08)" stroke="#FFFFFF" stroke-width="2.5"></path>
+<path d="M14 113 L32 116 M14 120 L32 123 M19 108 L19 130 M27 109 L27 131" stroke="rgba(255,255,255,0.25)" stroke-width="1"></path>
+<circle cx="52" cy="128" r="5" fill="#FFFFFF"></circle>
+</g>
+</svg>
+<span style="position: absolute; left: 10px; top: 10px; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; background: #FF6B00; color: #1A1206;">KAMERA A</span>
+<span style="position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 54px; height: 54px; border-radius: 50%; background: rgba(10,19,32,0.72); border: 1px solid rgba(255,255,255,0.3); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M8 5v14l11-7z"></path></svg></span>
+<span style="position: absolute; right: 10px; bottom: 10px; padding: 3px 8px; border-radius: 6px; background: rgba(10,19,32,0.8); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums">0:10</span>
+</div>
+<div style="padding: 12px 14px; display: flex; align-items: center; gap: 10px">
+<span style="flex: none; width: 10px; height: 10px; border-radius: 50%; background: #FF6B00;"></span>
+<span style="flex: 1; min-width: 0; font-size: 14px; font-weight: 600">Žan M.</span>
+<span style="font-size: 12px; color: rgba(255,255,255,0.6); font-variant-numeric: tabular-nums">Tekma 1 · 05:40</span>
+</div>
+</div>
+
+<div style="border-radius: 18px; overflow: hidden; background: #101C2B; border: 1px solid rgba(255,255,255,0.08)">
+<div style="position: relative; aspect-ratio: 16 / 9; background: linear-gradient(160deg, #13244A, #0E1724);">
+<svg aria-hidden="true" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<g transform="translate(320,0) scale(-1,1)">
+<polygon points="0,96 320,58 320,180 0,150" fill="rgba(13,42,34,0.85)"></polygon>
+<g fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2">
+<path d="M0 96 L320 58"></path>
+<path d="M0 150 L320 180"></path>
+<path d="M300 60 L300 178"></path>
+<path d="M22 94 Q95 108 72 150" stroke="rgba(255,255,255,0.28)"></path>
+</g>
+<path d="M10 128 L10 106 L36 110 L36 132" fill="rgba(255,255,255,0.08)" stroke="#FFFFFF" stroke-width="2.5"></path>
+<path d="M14 113 L32 116 M14 120 L32 123 M19 108 L19 130 M27 109 L27 131" stroke="rgba(255,255,255,0.25)" stroke-width="1"></path>
+<circle cx="30" cy="118" r="5" fill="#FFFFFF"></circle>
+</g>
+</svg>
+<span style="position: absolute; left: 10px; top: 10px; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; background: #2563FF; color: #FFFFFF;">KAMERA B</span>
+<span style="position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 54px; height: 54px; border-radius: 50%; background: rgba(10,19,32,0.72); border: 1px solid rgba(255,255,255,0.3); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M8 5v14l11-7z"></path></svg></span>
+<span style="position: absolute; right: 10px; bottom: 10px; padding: 3px 8px; border-radius: 6px; background: rgba(10,19,32,0.8); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums">0:12</span>
+</div>
+<div style="padding: 12px 14px; display: flex; align-items: center; gap: 10px">
+<span style="flex: none; width: 10px; height: 10px; border-radius: 50%; background: #2563FF;"></span>
+<span style="flex: 1; min-width: 0; font-size: 14px; font-weight: 600">Nejc P.</span>
+<span style="font-size: 12px; color: rgba(255,255,255,0.6); font-variant-numeric: tabular-nums">Tekma 2 · 01:03</span>
+</div>
+</div>
+
+<div style="border-radius: 18px; overflow: hidden; background: #101C2B; border: 1px solid rgba(255,255,255,0.08)">
+<div style="position: relative; aspect-ratio: 16 / 9; background: linear-gradient(160deg, #3A2010, #0E1724);">
+<svg aria-hidden="true" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<g transform="translate(0,0)">
+<polygon points="0,96 320,58 320,180 0,150" fill="rgba(13,42,34,0.85)"></polygon>
+<g fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2">
+<path d="M0 96 L320 58"></path>
+<path d="M0 150 L320 180"></path>
+<path d="M300 60 L300 178"></path>
+<path d="M22 94 Q95 108 72 150" stroke="rgba(255,255,255,0.28)"></path>
+</g>
+<path d="M10 128 L10 106 L36 110 L36 132" fill="rgba(255,255,255,0.08)" stroke="#FFFFFF" stroke-width="2.5"></path>
+<path d="M14 113 L32 116 M14 120 L32 123 M19 108 L19 130 M27 109 L27 131" stroke="rgba(255,255,255,0.25)" stroke-width="1"></path>
+<circle cx="40" cy="124" r="5" fill="#FFFFFF"></circle>
+</g>
+</svg>
+<span style="position: absolute; left: 10px; top: 10px; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; background: #FF6B00; color: #1A1206;">KAMERA A</span>
+<span style="position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 54px; height: 54px; border-radius: 50%; background: rgba(10,19,32,0.72); border: 1px solid rgba(255,255,255,0.3); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M8 5v14l11-7z"></path></svg></span>
+<span style="position: absolute; right: 10px; bottom: 10px; padding: 3px 8px; border-radius: 6px; background: rgba(10,19,32,0.8); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums">0:11</span>
+</div>
+<div style="padding: 12px 14px; display: flex; align-items: center; gap: 10px">
+<span style="flex: none; width: 10px; height: 10px; border-radius: 50%; background: #FF6B00;"></span>
+<span style="flex: 1; min-width: 0; font-size: 14px; font-weight: 600">Gal H.</span>
+<span style="font-size: 12px; color: rgba(255,255,255,0.6); font-variant-numeric: tabular-nums">Tekma 3 · 03:07</span>
+</div>
+</div>
+
+<div style="border-radius: 18px; overflow: hidden; background: #101C2B; border: 1px solid rgba(255,255,255,0.08)">
+<div style="position: relative; aspect-ratio: 16 / 9; background: linear-gradient(160deg, #13244A, #0E1724);">
+<svg aria-hidden="true" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<g transform="translate(320,0) scale(-1,1)">
+<polygon points="0,96 320,58 320,180 0,150" fill="rgba(13,42,34,0.85)"></polygon>
+<g fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2">
+<path d="M0 96 L320 58"></path>
+<path d="M0 150 L320 180"></path>
+<path d="M300 60 L300 178"></path>
+<path d="M22 94 Q95 108 72 150" stroke="rgba(255,255,255,0.28)"></path>
+</g>
+<path d="M10 128 L10 106 L36 110 L36 132" fill="rgba(255,255,255,0.08)" stroke="#FFFFFF" stroke-width="2.5"></path>
+<path d="M14 113 L32 116 M14 120 L32 123 M19 108 L19 130 M27 109 L27 131" stroke="rgba(255,255,255,0.25)" stroke-width="1"></path>
+<circle cx="58" cy="130" r="5" fill="#FFFFFF"></circle>
+</g>
+</svg>
+<span style="position: absolute; left: 10px; top: 10px; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; background: #2563FF; color: #FFFFFF;">KAMERA B</span>
+<span style="position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 54px; height: 54px; border-radius: 50%; background: rgba(10,19,32,0.72); border: 1px solid rgba(255,255,255,0.3); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M8 5v14l11-7z"></path></svg></span>
+<span style="position: absolute; right: 10px; bottom: 10px; padding: 3px 8px; border-radius: 6px; background: rgba(10,19,32,0.8); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums">0:12</span>
+</div>
+<div style="padding: 12px 14px; display: flex; align-items: center; gap: 10px">
+<span style="flex: none; width: 10px; height: 10px; border-radius: 50%; background: #2563FF;"></span>
+<span style="flex: 1; min-width: 0; font-size: 14px; font-weight: 600">Luka K.</span>
+<span style="font-size: 12px; color: rgba(255,255,255,0.6); font-variant-numeric: tabular-nums">Tekma 3 · 04:51</span>
+</div>
+</div>
+
+<div style="border-radius: 18px; overflow: hidden; background: #101C2B; border: 1px solid rgba(255,255,255,0.08)">
+<div style="position: relative; aspect-ratio: 16 / 9; background: linear-gradient(160deg, #3A2010, #0E1724);">
+<svg aria-hidden="true" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<g transform="translate(0,0)">
+<polygon points="0,96 320,58 320,180 0,150" fill="rgba(13,42,34,0.85)"></polygon>
+<g fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2">
+<path d="M0 96 L320 58"></path>
+<path d="M0 150 L320 180"></path>
+<path d="M300 60 L300 178"></path>
+<path d="M22 94 Q95 108 72 150" stroke="rgba(255,255,255,0.28)"></path>
+</g>
+<path d="M10 128 L10 106 L36 110 L36 132" fill="rgba(255,255,255,0.08)" stroke="#FFFFFF" stroke-width="2.5"></path>
+<path d="M14 113 L32 116 M14 120 L32 123 M19 108 L19 130 M27 109 L27 131" stroke="rgba(255,255,255,0.25)" stroke-width="1"></path>
+<circle cx="34" cy="120" r="5" fill="#FFFFFF"></circle>
+</g>
+</svg>
+<span style="position: absolute; left: 10px; top: 10px; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; background: #FF6B00; color: #1A1206;">KAMERA A</span>
+<span style="position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 54px; height: 54px; border-radius: 50%; background: rgba(10,19,32,0.72); border: 1px solid rgba(255,255,255,0.3); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M8 5v14l11-7z"></path></svg></span>
+<span style="position: absolute; right: 10px; bottom: 10px; padding: 3px 8px; border-radius: 6px; background: rgba(10,19,32,0.8); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums">0:09</span>
+</div>
+<div style="padding: 12px 14px; display: flex; align-items: center; gap: 10px">
+<span style="flex: none; width: 10px; height: 10px; border-radius: 50%; background: #FF6B00;"></span>
+<span style="flex: 1; min-width: 0; font-size: 14px; font-weight: 600">Urh D.</span>
+<span style="font-size: 12px; color: rgba(255,255,255,0.6); font-variant-numeric: tabular-nums">Tekma 4 · 06:22</span>
+</div>
+</div>
+
+</div>
+
+<div style="margin-top: 28px; padding: 22px 24px; border-radius: 20px; background: rgba(37,99,255,0.1); border: 1px solid rgba(37,99,255,0.3); display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px">
+<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#A9C2FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8a8 8 0 0 0 16 0v-3a2 2 0 0 0-4 0"></path></svg>
+<p style="flex: 1 1 420px; margin: 0; font-size: 16px; line-height: 1.6; color: rgba(255,255,255,0.84)"><strong style="color: #FFFFFF">Kameri delata brez dotikanja:</strong> ob koncu tekme se ustavita in posnetek sami naložita. Ker stojita ob avtu, ju igra ne zadene, vsaka pa ujame zadetke na svoji polovici.</p>
+</div>
+</div>
+</section>
+
+<!-- ========== LESTVICA ========== -->
+<section id="lestvica" style="background: #070E18; border-top: 1px solid rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.06); padding: clamp(72px,9vw,120px) 0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px,4vw,40px)">
+<div style="display: flex; flex-wrap: wrap; gap: clamp(32px,5vw,64px); align-items: flex-start">
+
+<div style="flex: 1 1 380px; min-width: 0">
+<div style="display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #7FA4FF"><span style="color: #0A1320; background: #7FA4FF; border-radius: 6px; padding: 3px 8px; letter-spacing: 0.04em">04</span>Lestvica in statistika</div>
+<h2 style="margin: 18px 0 0; font-size: clamp(32px,4.2vw,56px); line-height: 1.05; font-weight: 800; letter-spacing: -0.025em">Vsak termin šteje.</h2>
+<p style="margin: 20px 0 0; font-size: 18px; line-height: 1.6; color: rgba(255,255,255,0.74)">Točke dobiš za igro v ekipi, ne samo za gole. Sezona velja med datumoma, ki ju nastavi organizator.</p>
+<div style="margin-top: 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<div style="padding: 14px 8px; border-radius: 16px; background: #2563FF; text-align: center"><div style="font-size: 32px; font-weight: 800; line-height: 1">3</div><div style="margin-top: 6px; font-size: 12px; font-weight: 600">zmaga</div></div>
+<div style="padding: 14px 8px; border-radius: 16px; background: #101C2B; border: 1px solid rgba(255,255,255,0.1); text-align: center"><div style="font-size: 32px; font-weight: 800; line-height: 1">1</div><div style="margin-top: 6px; font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.72)">remi</div></div>
+<div style="padding: 14px 8px; border-radius: 16px; background: #101C2B; border: 1px solid rgba(255,255,255,0.1); text-align: center"><div style="font-size: 32px; font-weight: 800; line-height: 1">1</div><div style="margin-top: 6px; font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.72)">gol</div></div>
+<div style="padding: 14px 8px; border-radius: 16px; background: #101C2B; border: 1px solid rgba(255,255,255,0.1); text-align: center"><div style="font-size: 32px; font-weight: 800; line-height: 1">1</div><div style="margin-top: 6px; font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.72)">asistenca</div></div>
+</div>
+<ul style="margin: 28px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 16px; color: rgba(255,255,255,0.8)">
+<li style="display: flex; gap: 12px"><svg aria-hidden="true" style="flex: none; margin-top: 2px" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7FA4FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Lestvica sezone, zadnjega termina in vseh tekem</li>
+<li style="display: flex; gap: 12px"><svg aria-hidden="true" style="flex: none; margin-top: 2px" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7FA4FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Top 3 termina in MVP, ki ga izberejo igralci</li>
+<li style="display: flex; gap: 12px"><svg aria-hidden="true" style="flex: none; margin-top: 2px" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7FA4FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Forma zadnjih 5 tekem, čisti goli in nagrada za največ obiskov</li>
+<li style="display: flex; gap: 12px"><svg aria-hidden="true" style="flex: none; margin-top: 2px" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7FA4FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Poročilo termina, ki ga deliš v skupino</li>
+</ul>
+</div>
+
+<div style="flex: 1.3 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<!-- MVP -->
+<div style="display: flex; align-items: center; gap: 16px; padding: 18px 20px; border-radius: 22px; background: linear-gradient(100deg, rgba(245,184,61,0.22), rgba(245,184,61,0.06)); border: 1px solid rgba(245,184,61,0.5)">
+<span style="flex: none; width: 56px; height: 56px; border-radius: 50%; background: #F5B83D; color: #1A1206; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 17px">ŽM</span>
+<div style="flex: 1; min-width: 0">
+<div style="display: inline-flex; padding: 3px 10px; border-radius: 99px; background: #F5B83D; color: #1A1206; font-size: 11px; font-weight: 800; letter-spacing: 0.12em">MVP TERMINA</div>
+<div style="margin-top: 6px; font-size: 19px; font-weight: 700">Žan M.</div>
+<div style="font-size: 14px; color: rgba(255,255,255,0.72)">5 glasov soigralcev · 3 goli · 2 asistenci</div>
+</div>
+</div>
+<!-- tabela -->
+<div style="border-radius: 22px; background: #101C2B; border: 1px solid rgba(255,255,255,0.08); overflow-x: auto">
+<table style="width: 100%; min-width: 520px; border-collapse: collapse; font-size: 15px">
+<caption style="text-align: left; padding: 18px 20px 6px; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.6)">Sezona 2026/27 · lestvica po točkah</caption>
+<thead>
+<tr style="color: rgba(255,255,255,0.6); font-size: 12px; font-weight: 700; letter-spacing: 0.08em">
+<th scope="col" style="text-align: left; padding: 10px 20px; font-weight: 700">#</th>
+<th scope="col" style="text-align: left; padding: 10px 8px; font-weight: 700">IGRALEC</th>
+<th scope="col" style="text-align: center; padding: 10px 6px; font-weight: 700">Z</th>
+<th scope="col" style="text-align: center; padding: 10px 6px; font-weight: 700">R</th>
+<th scope="col" style="text-align: center; padding: 10px 6px; font-weight: 700">G</th>
+<th scope="col" style="text-align: center; padding: 10px 6px; font-weight: 700">A</th>
+<th scope="col" style="text-align: left; padding: 10px 8px; font-weight: 700">FORMA</th>
+<th scope="col" style="text-align: right; padding: 10px 20px; font-weight: 700">TOČKE</th>
+</tr>
+</thead>
+<tbody>
+
+<tr style="border-top: 1px solid rgba(255,255,255,0.07)">
+<td style="padding: 12px 20px; font-weight: 800; font-variant-numeric: tabular-nums; color: rgba(255,255,255,0.8)">1</td>
+<td style="padding: 12px 8px; font-weight: 600; white-space: nowrap">Luka K.</td>
+<td style="padding: 12px 6px; text-align: center; font-variant-numeric: tabular-nums">14</td>
+<td style="padding: 12px 6px; text-align: center; font-variant-numeric: tabular-nums">3</td>
+<td style="padding: 12px 6px; text-align: center; font-variant-numeric: tabular-nums">22</td>
+<td style="padding: 12px 6px; text-align: center; font-variant-numeric: tabular-nums">9</td>
+<td style="padding: 12px 8px"><span style="display: inline-flex; gap: 4px"><span title="zmaga" style="width: 10px; height: 10px; border-radius: 50%; background: #2563FF;"></span><span title="zmaga" style="width: 10px; height: 10px; border-radius: 50%; background: #2563FF;"></span><span title="poraz" style="width: 10px; height: 10px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.4); box-sizing: border-box;"></span><span title="zmaga" style="width: 10px; height: 10px; border-radius: 50%; background: #2563FF;"></span><span title="remi" style="width: 10px; height: 10px; border-radius: 50%; background: #C6CDD9;"></span></span></td>
+<td style="padding: 12px 20px; text-align: right; font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums">76</td>
+</tr>
+
+<tr style="border-top: 1px solid rgba(255,255,255,0.07)">
+<td style="padding: 12px 20px; font-weight: 800; font-variant-numeric: tabular-nums; color: rgba(255,255,255,0.8)">2</td>
+<td style="padding: 12px 8px; font-weight: 600; white-space: nowrap">Žan M.</td>
+<td style="padding: 12px 6px; text-align: center; font-variant-numeric: tabular-nums">13</td>
+<td style="padding: 12px 6px; text-align: center; font-variant-numeric: tabular-nums">4</td>
+<td style="padding: 12px 6px; text-align: center; font-variant-numeric: tabular-nums">15</td>
+<td style="padding: 12px 6px; text-align: center; font-variant-numeric: tabular-nums">14</td>
+<td style="padding: 12px 8px"><span style="display: inline-flex; gap: 4px"><span title="zmaga" style="width: 10px; height: 10px; border-radius: 50%; background: #2563FF;"></span><span title="remi" style="width: 10px; height: 10px; border-radius: 50%; background: #C6CDD9;"></span><span title="zmaga" style="width: 10px; height: 10px; border-radius: 50%; background: #2563FF;"></span><span title="zmaga" style="width: 10px; height: 10px; border-radius: 50%; background: #2563FF;"></span><span title="poraz" style="width: 10px; height: 10px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.4); box-sizing: border-box;"></span></span></td>
+<td style="padding: 12px 20px; text-align: right; font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums">72</td>
+</tr>
+
+<tr style="border-top: 1px solid rgba(255,255,255,0.07)">
+<td style="padding: 12px 20px; font-weight: 800; font-variant-numeric: tabular-nums; color: rgba(255,255,255,0.8)">3</td>
+<td style="padding: 12px 8px; font-weight: 600; white-space: nowrap">Nejc P.</td>
+<td style="padding: 12px 6px; text-align: center; font-variant-numeric: tabular-nums">12</td>
+<td style="padding: 12px 6px; text-align: center; font-variant-numeric: tabular-nums">5</td>
+<td style="padding: 12px 6px; text-align: center; font-variant-numeric: tabular-nums">11</td>
+<td style="padding: 12px 6px; text-align: center; font-variant-numeric: tabular-nums">12</td>
+<td style="padding: 12px 8px"><span style="display: inline-flex; gap: 4px"><span title="poraz" style="width: 10px; height: 10px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.4); box-sizing: border-box;"></span><span title="zmaga" style="width: 10px; height: 10px; border-radius: 50%; background: #2563FF;"></span><span title="zmaga" style="width: 10px; height: 10px; border-radius: 50%; background: #2563FF;"></span><span title="remi" style="width: 10px; height: 10px; border-radius: 50%; background: #C6CDD9;"></span><span title="zmaga" style="width: 10px; height: 10px; border-radius: 50%; background: #2563FF;"></span></span></td>
+<td style="padding: 12px 20px; text-align: right; font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums">64</td>
+</tr>
+
+<tr style="border-top: 1px solid rgba(255,255,255,0.07)">
+<td style="padding: 12px 20px; font-weight: 800; font-variant-numeric: tabular-nums; color: rgba(255,255,255,0.8)">4</td>
+<td style="padding: 12px 8px; font-weight: 600; white-space: nowrap">Gal H.</td>
+<td style="padding: 12px 6px; text-align: center; font-variant-numeric: tabular-nums">11</td>
+<td style="padding: 12px 6px; text-align: center; font-variant-numeric: tabular-nums">2</td>
+<td style="padding: 12px 6px; text-align: center; font-variant-numeric: tabular-nums">16</td>
+<td style="padding: 12px 6px; text-align: center; font-variant-numeric: tabular-nums">6</td>
+<td style="padding: 12px 8px"><span style="display: inline-flex; gap: 4px"><span title="zmaga" style="width: 10px; height: 10px; border-radius: 50%; background: #2563FF;"></span><span title="poraz" style="width: 10px; height: 10px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.4); box-sizing: border-box;"></span><span title="poraz" style="width: 10px; height: 10px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.4); box-sizing: border-box;"></span><span title="zmaga" style="width: 10px; height: 10px; border-radius: 50%; background: #2563FF;"></span><span title="zmaga" style="width: 10px; height: 10px; border-radius: 50%; background: #2563FF;"></span></span></td>
+<td style="padding: 12px 20px; text-align: right; font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums">57</td>
+</tr>
+
+<tr style="border-top: 1px solid rgba(255,255,255,0.07)">
+<td style="padding: 12px 20px; font-weight: 800; font-variant-numeric: tabular-nums; color: rgba(255,255,255,0.8)">5</td>
+<td style="padding: 12px 8px; font-weight: 600; white-space: nowrap">Matej R.</td>
+<td style="padding: 12px 6px; text-align: center; font-variant-numeric: tabular-nums">12</td>
+<td style="padding: 12px 6px; text-align: center; font-variant-numeric: tabular-nums">3</td>
+<td style="padding: 12px 6px; text-align: center; font-variant-numeric: tabular-nums">7</td>
+<td style="padding: 12px 6px; text-align: center; font-variant-numeric: tabular-nums">9</td>
+<td style="padding: 12px 8px"><span style="display: inline-flex; gap: 4px"><span title="remi" style="width: 10px; height: 10px; border-radius: 50%; background: #C6CDD9;"></span><span title="zmaga" style="width: 10px; height: 10px; border-radius: 50%; background: #2563FF;"></span><span title="poraz" style="width: 10px; height: 10px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.4); box-sizing: border-box;"></span><span title="zmaga" style="width: 10px; height: 10px; border-radius: 50%; background: #2563FF;"></span><span title="poraz" style="width: 10px; height: 10px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.4); box-sizing: border-box;"></span></span></td>
+<td style="padding: 12px 20px; text-align: right; font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums">55</td>
+</tr>
+
+</tbody>
+</table>
+<div style="padding: 10px 20px 16px; display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: rgba(255,255,255,0.6)">
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #2563FF"></span>zmaga</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #C6CDD9"></span>remi</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.4); box-sizing: border-box"></span>poraz</span>
+</div>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.72)"><strong style="color: #F5B83D">MVP izberejo igralci:</strong> glasujejo samo tisti, ki so igrali – en glas, ne zase, do naslednjega dne ob 12:00.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ========== DOMOV ========== -->
+<section id="domov" style="padding: clamp(72px,9vw,120px) 0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px,4vw,40px); display: flex; flex-wrap: wrap-reverse; align-items: center; gap: clamp(40px,6vw,96px)">
+
+<!-- telefon -->
+<div style="flex: 1 1 340px; min-width: 0; display: flex; justify-content: center">
+<div style="width: 320px; max-width: 100%; border-radius: 44px; padding: 10px; background: #1E2738; border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 50px 100px -40px rgba(37,99,255,0.6)">
+<div style="border-radius: 36px; background: #0A1320; overflow: hidden; padding: 22px 16px 12px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<img src="kodakick-mark-dark-bg.png" alt="" style="height: 26px; width: auto">
+<span style="width: 34px; height: 34px; border-radius: 50%; background: #2563FF; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800">LK</span>
+</div>
+<div style="font-size: 22px; font-weight: 800">Ola, Luka</div>
+<div style="border-radius: 20px; background: rgba(37,99,255,0.12); border: 1px solid rgba(37,99,255,0.4); padding: 14px">
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: #A9C2FF">NASLEDNJI TERMIN</div>
+<div style="margin-top: 4px; font-size: 16px; font-weight: 700">Ponedeljek, 20:00</div>
+<div style="margin-top: 2px; font-size: 12px; color: rgba(255,255,255,0.65)">10 pride · manjka še 2 igralca</div>
+<div style="margin-top: 10px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+<span style="text-align: center; padding: 8px 0; border-radius: 10px; background: #2563FF; font-size: 12px; font-weight: 700">Pridem</span>
+<span style="text-align: center; padding: 8px 0; border-radius: 10px; border: 1px solid rgba(255,255,255,0.18); font-size: 12px; font-weight: 600">Morda</span>
+<span style="text-align: center; padding: 8px 0; border-radius: 10px; border: 1px solid rgba(255,255,255,0.18); font-size: 12px; font-weight: 600">Ne pridem</span>
+</div>
+</div>
+<div style="border-radius: 20px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); padding: 14px">
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: rgba(255,255,255,0.6)">MOJA SEZONA</div>
+<div style="margin-top: 8px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; text-align: center">
+<div><div style="font-size: 22px; font-weight: 800">31</div><div style="font-size: 11px; color: rgba(255,255,255,0.6)">tekem</div></div>
+<div><div style="font-size: 22px; font-weight: 800">22</div><div style="font-size: 11px; color: rgba(255,255,255,0.6)">golov</div></div>
+<div><div style="font-size: 22px; font-weight: 800">9</div><div style="font-size: 11px; color: rgba(255,255,255,0.6)">asistenc</div></div>
+</div>
+<div style="margin-top: 12px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: rgba(255,255,255,0.7)">Forma zadnjih 5 tekem
+<span style="display: inline-flex; gap: 4px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #2563FF"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #2563FF"></span><span style="width: 10px; height: 10px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.4); box-sizing: border-box"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #2563FF"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #C6CDD9"></span></span>
+</div>
+</div>
+<div style="border-radius: 20px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); padding: 14px; display: flex; align-items: center; justify-content: space-between">
+<div><div style="font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: rgba(255,255,255,0.6)">LESTVICA</div><div style="margin-top: 4px; font-size: 15px; font-weight: 700">1. mesto · 76 točk</div></div>
+<span style="padding: 4px 10px; border-radius: 99px; background: rgba(245,184,61,0.2); color: #F5B83D; font-size: 12px; font-weight: 800">TOP 3</span>
+</div>
+<div style="margin-top: 4px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid rgba(255,255,255,0.08); padding-top: 10px; text-align: center; font-size: 11px; font-weight: 600">
+<span style="color: #A9C2FF">Domov</span><span style="color: rgba(255,255,255,0.55)">Tekma</span><span style="color: rgba(255,255,255,0.55)">Lestvica</span>
+</div>
+</div>
+</div>
+</div>
+
+<div style="flex: 1 1 420px; min-width: 0">
+<div style="display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #7FA4FF"><span style="color: #0A1320; background: #7FA4FF; border-radius: 6px; padding: 3px 8px; letter-spacing: 0.04em">05</span>Osebna nadzorna plošča</div>
+<h2 style="margin: 18px 0 0; font-size: clamp(32px,4.2vw,56px); line-height: 1.05; font-weight: 800; letter-spacing: -0.025em">Tvoja sezona na prvi pogled.</h2>
+<p style="margin: 20px 0 0; font-size: 18px; line-height: 1.6; color: rgba(255,255,255,0.74)">Ko odpreš KodaKick, najprej vidiš naslednji termin, svojo prijavo in kdo še pride. Pod tem so tvoja forma zadnjih 5 tekem, statistika in zgodovina obiskov.</p>
+</div>
+
+</div>
+</section>
+
+<!-- ========== ZA ORGANIZATORJA ========== -->
+<section style="padding: 0 0 clamp(72px,9vw,120px)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px,4vw,40px)">
+<h2 style="margin: 0; font-size: clamp(28px,3.4vw,44px); line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; max-width: 640px">Manj dela za tistega, ki vse organizira</h2>
+<div style="margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px">
+<div style="padding: 26px; border-radius: 22px; background: #101C2B; border: 1px solid rgba(255,255,255,0.08)">
+<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7FA4FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M14 3v6h6M12 18v-6M9 15l3 3 3-3"></path></svg>
+<h3 style="margin: 16px 0 0; font-size: 19px; font-weight: 700">Uvoz igralcev</h3>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.72)">Seznam uvoziš iz obstoječe datoteke, AI ga prebere namesto tebe.</p>
+</div>
+<div style="padding: 26px; border-radius: 22px; background: #101C2B; border: 1px solid rgba(255,255,255,0.08)">
+<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7FA4FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5z"></path><path d="M2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
+<h3 style="margin: 16px 0 0; font-size: 19px; font-weight: 700">Več skupin</h3>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.72)">Vodiš lahko več skupin, igralci se pridružijo obstoječi.</p>
+</div>
+<div style="padding: 26px; border-radius: 22px; background: #F5B83D; color: #1A1206; position: relative; overflow: hidden">
+<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1A1206" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 6.6L16 3a4 4 0 0 1-8 0L3.6 6.6a1 1 0 0 0-.2 1.3l1.9 3a1 1 0 0 0 1.2.4L8 10.5V20a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-9.5l1.5.8a1 1 0 0 0 1.2-.4l1.9-3a1 1 0 0 0-.2-1.3z"></path></svg>
+<h3 style="margin: 16px 0 0; font-size: 19px; font-weight: 800">Kdo pere markirke</h3>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.6">KodaKick si zapomni tudi to.</p>
+<div style="margin-top: 14px; display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 12px; background: rgba(26,18,6,0.12); font-size: 14px; font-weight: 700">Ta teden: Rok S.</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ========== ZA KOGA ========== -->
+<section style="background: #070E18; border-top: 1px solid rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.06); padding: clamp(72px,9vw,120px) 0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px,4vw,40px)">
+<h2 style="margin: 0; font-size: clamp(32px,4.2vw,56px); line-height: 1.05; font-weight: 800; letter-spacing: -0.025em">Za vsako skupino, ki redno igra</h2>
+<div style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 1px; background: rgba(255,255,255,0.08); border-radius: 22px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08)">
+
+<div style="background: #070E18; padding: 26px 26px 28px">
+<div style="font-size: 13px; font-weight: 800; color: #7FA4FF; font-variant-numeric: tabular-nums">01</div>
+<h3 style="margin: 10px 0 0; font-size: 20px; font-weight: 700">Tedenske rekreacije</h3>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.72)">Prijatelji, ki enkrat ali dvakrat na teden igrajo v dvorani ali zunaj.</p>
+</div>
+
+<div style="background: #070E18; padding: 26px 26px 28px">
+<div style="font-size: 13px; font-weight: 800; color: #7FA4FF; font-variant-numeric: tabular-nums">02</div>
+<h3 style="margin: 10px 0 0; font-size: 20px; font-weight: 700">Futsal ekipe</h3>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.72)">Hitra dvoranska igra z natančnim časom in posnetkom vsakega zadetka.</p>
+</div>
+
+<div style="background: #070E18; padding: 26px 26px 28px">
+<div style="font-size: 13px; font-weight: 800; color: #7FA4FF; font-variant-numeric: tabular-nums">03</div>
+<h3 style="margin: 10px 0 0; font-size: 20px; font-weight: 700">Od 3v3 do 7v7</h3>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.72)">Dve ali več ekip, poljubno igrišče.</p>
+</div>
+
+<div style="background: #070E18; padding: 26px 26px 28px">
+<div style="font-size: 13px; font-weight: 800; color: #7FA4FF; font-variant-numeric: tabular-nums">04</div>
+<h3 style="margin: 10px 0 0; font-size: 20px; font-weight: 700">Podjetja</h3>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.72)">Interni turnirji in teambuilding tekme za sodelavce.</p>
+</div>
+
+<div style="background: #070E18; padding: 26px 26px 28px">
+<div style="font-size: 13px; font-weight: 800; color: #7FA4FF; font-variant-numeric: tabular-nums">05</div>
+<h3 style="margin: 10px 0 0; font-size: 20px; font-weight: 700">Športna društva</h3>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.72)">Več skupin in sezonska statistika na enem mestu.</p>
+</div>
+
+<div style="background: #070E18; padding: 26px 26px 28px">
+<div style="font-size: 13px; font-weight: 800; color: #7FA4FF; font-variant-numeric: tabular-nums">06</div>
+<h3 style="margin: 10px 0 0; font-size: 20px; font-weight: 700">Rekreativne lige</h3>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.72)">Pregledna lestvica in strelci za lokalna tekmovanja.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ========== CENA ========== -->
+<section id="cena" style="padding: clamp(72px,9vw,120px) 0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px,4vw,40px)">
+<div style="position: relative; overflow: hidden; border-radius: 36px; background: #2563FF; padding: clamp(32px,5vw,64px); display: flex; flex-wrap: wrap; align-items: center; gap: clamp(32px,5vw,64px)">
+<svg aria-hidden="true" viewBox="0 0 600 400" style="position: absolute; right: -120px; top: -60px; width: 640px; height: 440px; pointer-events: none"><g fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="3"><circle cx="300" cy="200" r="150"></circle><line x1="300" y1="0" x2="300" y2="400"></line><circle cx="300" cy="200" r="6" fill="rgba(255,255,255,0.3)"></circle></g></svg>
+<div style="position: relative; flex: 1 1 360px; min-width: 0">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.86)">Cena</div>
+<div style="margin-top: 12px; display: flex; align-items: baseline; gap: 14px"><span style="font-size: clamp(88px,12vw,160px); font-weight: 900; line-height: 0.9; letter-spacing: -0.04em">0 €</span></div>
+<h2 style="margin: 16px 0 0; font-size: clamp(26px,3vw,36px); line-height: 1.15; font-weight: 800">Brezplačno za rekreativne skupine.</h2>
+<p style="margin: 14px 0 0; font-size: 17px; line-height: 1.6; color: rgba(255,255,255,0.9); max-width: 460px">KodaKick je trenutno brezplačen. Brez skritih stroškov in brez omejitve števila igralcev.</p>
+<a href="https://app.kodakick.com" data-analytics="pricing_cta_click" style="margin-top: 28px; display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 28px; border-radius: 999px; background: #FFFFFF; color: #0A1320; font-weight: 800; font-size: 17px; text-decoration: none">Začni brezplačno
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+<div style="position: relative; flex: 1 1 320px; min-width: 0; border-radius: 24px; background: rgba(10,19,32,0.92); padding: 26px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.65)">Vključeno</div>
+<ul style="margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 16px; font-weight: 500">
+
+<li style="display: flex; align-items: center; gap: 12px"><span style="flex: none; width: 24px; height: 24px; border-radius: 50%; background: #2563FF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>Prijave prek povezave</li>
+
+<li style="display: flex; align-items: center; gap: 12px"><span style="flex: none; width: 24px; height: 24px; border-radius: 50%; background: #2563FF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>Digitalni selektor ekip</li>
+
+<li style="display: flex; align-items: center; gap: 12px"><span style="flex: none; width: 24px; height: 24px; border-radius: 50%; background: #2563FF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>Semafor v živo</li>
+
+<li style="display: flex; align-items: center; gap: 12px"><span style="flex: none; width: 24px; height: 24px; border-radius: 50%; background: #2563FF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>Posnetki golov</li>
+
+<li style="display: flex; align-items: center; gap: 12px"><span style="flex: none; width: 24px; height: 24px; border-radius: 50%; background: #2563FF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>Lestvica sezone in MVP</li>
+
+<li style="display: flex; align-items: center; gap: 12px"><span style="flex: none; width: 24px; height: 24px; border-radius: 50%; background: #2563FF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>Neomejeno igralcev</li>
+
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ========== FAQ ========== -->
+<section id="faq" style="padding: 0 0 clamp(72px,9vw,120px)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px,4vw,40px); display: flex; flex-wrap: wrap; gap: clamp(32px,5vw,64px)">
+<div style="flex: 1 1 300px; min-width: 0">
+<h2 style="margin: 0; font-size: clamp(32px,4.2vw,56px); line-height: 1.05; font-weight: 800; letter-spacing: -0.025em">Pogosta vprašanja</h2>
+<p style="margin: 18px 0 0; font-size: 16px; line-height: 1.6; color: rgba(255,255,255,0.7)">Ni odgovora? Piši na <a href="mailto:info@kodakick.com">info@kodakick.com</a>.</p>
+</div>
+<div style="flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+
+<details style="border-radius: 18px; background: #101C2B; border: 1px solid rgba(255,255,255,0.08)">
+<summary style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; padding: 18px 22px; font-size: 17px; font-weight: 600">Ali morajo KodaKick uporabljati vsi igralci?<span class="kk-plus" aria-hidden="true" style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: rgba(37,99,255,0.18); color: #A9C2FF; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 400; transition: transform 0.2s">+</span></summary>
+<p style="margin: 0; padding: 0 22px 20px; font-size: 15px; line-height: 1.65; color: rgba(255,255,255,0.75)">Ne. Organizator vodi termin in semafor, igralci se prijavijo kar prek povezave. Za posnetke potrebuješ še dva telefona na stojalu ob avtu.</p>
+</details>
+
+<details style="border-radius: 18px; background: #101C2B; border: 1px solid rgba(255,255,255,0.08)">
+<summary style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; padding: 18px 22px; font-size: 17px; font-weight: 600">Kako KodaKick sestavi ekipe?<span class="kk-plus" aria-hidden="true" style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: rgba(37,99,255,0.18); color: #A9C2FF; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 400; transition: transform 0.2s">+</span></summary>
+<p style="margin: 0; padding: 0 22px 20px; font-size: 15px; line-height: 1.65; color: rgba(255,255,255,0.75)">Upošteva oceno vsakega igralca in pazi, da se iste sestave ne ponavljajo. Ocene popravlja organizator.</p>
+</details>
+
+<details style="border-radius: 18px; background: #101C2B; border: 1px solid rgba(255,255,255,0.08)">
+<summary style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; padding: 18px 22px; font-size: 17px; font-weight: 600">Kaj, če nas pride liho število ali premalo?<span class="kk-plus" aria-hidden="true" style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: rgba(37,99,255,0.18); color: #A9C2FF; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 400; transition: transform 0.2s">+</span></summary>
+<p style="margin: 0; padding: 0 22px 20px; font-size: 15px; line-height: 1.65; color: rgba(255,255,255,0.75)">KodaKick doda rezervo, ki vstopa po vsaki tekmi, ali ponudi igro 3v3. Pri več igralcih sestavi tri ali več ekip.</p>
+</details>
+
+<details style="border-radius: 18px; background: #101C2B; border: 1px solid rgba(255,255,255,0.08)">
+<summary style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; padding: 18px 22px; font-size: 17px; font-weight: 600">Kako deluje snemanje golov?<span class="kk-plus" aria-hidden="true" style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: rgba(37,99,255,0.18); color: #A9C2FF; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 400; transition: transform 0.2s">+</span></summary>
+<p style="margin: 0; padding: 0 22px 20px; font-size: 15px; line-height: 1.65; color: rgba(255,255,255,0.75)">Dva telefona stojita ob avtu na sredini igrišča, vsak snema svoj gol. Ko na semaforju zabeležiš gol, KodaKick iz posnetka izreže ta trenutek in ga shrani v galerijo termina.</p>
+</details>
+
+<details style="border-radius: 18px; background: #101C2B; border: 1px solid rgba(255,255,255,0.08)">
+<summary style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; padding: 18px 22px; font-size: 17px; font-weight: 600">Kako se izbere MVP?<span class="kk-plus" aria-hidden="true" style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: rgba(37,99,255,0.18); color: #A9C2FF; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 400; transition: transform 0.2s">+</span></summary>
+<p style="margin: 0; padding: 0 22px 20px; font-size: 15px; line-height: 1.65; color: rgba(255,255,255,0.75)">Glasujejo igralci, ki so igrali na terminu, vsak en glas, ne zase. Glasovanje se zapre naslednji dan ob 12:00.</p>
+</details>
+
+<details style="border-radius: 18px; background: #101C2B; border: 1px solid rgba(255,255,255,0.08)">
+<summary style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; padding: 18px 22px; font-size: 17px; font-weight: 600">Koliko igralcev lahko dodam?<span class="kk-plus" aria-hidden="true" style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: rgba(37,99,255,0.18); color: #A9C2FF; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 400; transition: transform 0.2s">+</span></summary>
+<p style="margin: 0; padding: 0 22px 20px; font-size: 15px; line-height: 1.65; color: rgba(255,255,255,0.75)">Neomejeno. Za vsak termin štejejo samo tisti, ki se prijavijo.</p>
+</details>
+
+<details style="border-radius: 18px; background: #101C2B; border: 1px solid rgba(255,255,255,0.08)">
+<summary style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; padding: 18px 22px; font-size: 17px; font-weight: 600">Ali deluje brez interneta?<span class="kk-plus" aria-hidden="true" style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: rgba(37,99,255,0.18); color: #A9C2FF; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 400; transition: transform 0.2s">+</span></summary>
+<p style="margin: 0; padding: 0 22px 20px; font-size: 15px; line-height: 1.65; color: rgba(255,255,255,0.75)">Ne, za sinhronizacijo potrebuje povezavo. Posnetki so večje datoteke, zato jih je najbolje nalagati prek Wi-Fi.</p>
+</details>
+
+<details style="border-radius: 18px; background: #101C2B; border: 1px solid rgba(255,255,255,0.08)">
+<summary style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; padding: 18px 22px; font-size: 17px; font-weight: 600">Ali je KodaKick brezplačen?<span class="kk-plus" aria-hidden="true" style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: rgba(37,99,255,0.18); color: #A9C2FF; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 400; transition: transform 0.2s">+</span></summary>
+<p style="margin: 0; padding: 0 22px 20px; font-size: 15px; line-height: 1.65; color: rgba(255,255,255,0.75)">Da, trenutno je brezplačen za vse rekreativne skupine.</p>
+</details>
+
+</div>
+</div>
+</section>
+
+<!-- ========== ZAKLJUČNI POZIV ========== -->
+<section style="position: relative; overflow: hidden; background: #070E18; border-top: 1px solid rgba(255,255,255,0.06); padding: clamp(88px,11vw,150px) 0; text-align: center">
+<svg aria-hidden="true" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none"><g fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="2"><circle cx="720" cy="300" r="210"></circle><line x1="0" y1="300" x2="1440" y2="300"></line></g></svg>
+<div style="position: relative; max-width: 860px; margin: 0 auto; padding: 0 clamp(16px,4vw,40px)">
+<img src="kodakick-mark-dark-bg.png" alt="" style="height: 64px; width: auto">
+<h2 style="margin: 26px 0 0; font-size: clamp(38px,5.6vw,76px); line-height: 1.02; font-weight: 800; letter-spacing: -0.03em">Naslednji termin je že v koledarju.</h2>
+<p style="margin: 22px auto 0; font-size: 19px; line-height: 1.6; color: rgba(255,255,255,0.76); max-width: 560px">Odpri KodaKick, deli povezavo za prijave in ekipe prepusti selektorju.</p>
+<a href="https://app.kodakick.com" data-analytics="final_cta_click" style="margin-top: 34px; display: inline-flex; align-items: center; gap: 10px; min-height: 60px; padding: 0 32px; border-radius: 999px; background: #2563FF; color: #FFFFFF; font-weight: 700; font-size: 18px; text-decoration: none; box-shadow: 0 14px 40px -8px rgba(37,99,255,0.7)">Ustvari prvi termin
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</section>
+
+<!-- ========== NOGA ========== -->
+<footer style="border-top: 1px solid rgba(255,255,255,0.08); padding: 56px 0 36px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px,4vw,40px)">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 36px">
+<div>
+<img src="kodakick-logo-nav.png" alt="KodaKick" style="height: 30px; width: auto">
+<p style="margin: 16px 0 0; font-size: 14px; line-height: 1.6; color: rgba(255,255,255,0.6)">Aplikacija za rekreativni nogomet in futsal.</p>
+</div>
+<div>
+<h3 style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.6)">Izdajatelj</h3>
+<p style="margin: 14px 0 0; font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.8)">Zavod mOBILNO to go<br>Babiči 31, 6273 Marezige<br>Odgovorna oseba: David Kodarin<br><a href="mailto:info@kodakick.com">info@kodakick.com</a></p>
+</div>
+<div>
+<h3 style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.6)">Pravne informacije</h3>
+<ul style="margin: 14px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px">
+<li><a href="pogoji.html#pogoji" style="color: rgba(255,255,255,0.8); text-decoration: none">Splošni pogoji uporabe</a></li>
+<li><a href="pogoji.html#zasebnost" style="color: rgba(255,255,255,0.8); text-decoration: none">Politika zasebnosti (GDPR)</a></li>
+<li><a href="pogoji.html#piskotki" style="color: rgba(255,255,255,0.8); text-decoration: none">Piškotki in varstvo podatkov</a></li>
+<li><a href="pogoji.html" style="color: rgba(255,255,255,0.8); text-decoration: none">Pravno obvestilo izdajatelja</a></li>
+</ul>
+</div>
+<div>
+<h3 style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.6)">Povezave</h3>
+<ul style="margin: 14px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px">
+<li><a href="#kako-deluje" style="color: rgba(255,255,255,0.8); text-decoration: none">Kako deluje</a></li>
+<li><a href="#ekipe" style="color: rgba(255,255,255,0.8); text-decoration: none">Digitalni selektor</a></li>
+<li><a href="#posnetki" style="color: rgba(255,255,255,0.8); text-decoration: none">Posnetki golov</a></li>
+<li><a href="https://app.kodakick.com" style="color: #A9C2FF; text-decoration: none; font-weight: 600">Zaženi aplikacijo ↗</a></li>
+</ul>
+</div>
+</div>
+<div style="margin-top: 44px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: rgba(255,255,255,0.55)">
+<span>© 2026 KodaKick · Razvito za igrišče.</span>
+<span>Futsal legends start here.</span>
+</div>
+</div>
+</footer>
+
+</div>
+<script>
+(function () {
+  var OFF = "min-height: 46px; border-radius: 12px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; background: #FFFFFF; color: #0A1320; border: 1px solid #C6CDD9;", ON = {"pridem": "min-height: 46px; border-radius: 12px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; background: #2563FF; color: #FFFFFF; border: 1px solid #2563FF;", "morda": "min-height: 46px; border-radius: 12px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; background: #F5B83D; color: #1A1206; border: 1px solid #F5B83D;", "ne": "min-height: 46px; border-radius: 12px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; background: #0A1320; color: #FFFFFF; border: 1px solid #0A1320;"}, PILL_ON = "min-height: 44px; padding: 0 18px; border-radius: 999px; border: 0; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; background: #FFFFFF; color: #0A1320;", PILL_OFF = "min-height: 44px; padding: 0 18px; border-radius: 999px; border: 0; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; background: transparent; color: rgba(255,255,255,0.75);", ROT = {"in_order": "Ekipe se menjajo po vrsti, vsi igrajo enako število tekem.", "loser_out": "Zmagovalec ostane na igrišču, največ 2 zaporedni tekmi."}, BAR = "height: 100%; border-radius: 99px; background: #2563FF; transition: width 0.3s; width: ";
+  var rsvpBtns = document.querySelectorAll('[data-rsvp]');
+  rsvpBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = b.getAttribute('data-rsvp');
+      rsvpBtns.forEach(function (o) {
+        var k = o.getAttribute('data-rsvp');
+        o.setAttribute('style', k === v ? ON[k] : OFF);
+        o.setAttribute('aria-pressed', k === v ? 'true' : 'false');
+      });
+      var count = v === 'pridem' ? 11 : 10, missing = 12 - count;
+      document.getElementById('kk-count').textContent = count;
+      document.getElementById('kk-bar').setAttribute('style', BAR + Math.round(count / 12 * 100) + '%;');
+      document.getElementById('kk-missing').textContent = missing === 1 ? 'Manjka še 1 igralec' : 'Manjka še ' + missing + ' igralca';
+    });
+  });
+  var rotBtns = document.querySelectorAll('[data-rot]');
+  rotBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = b.getAttribute('data-rot');
+      rotBtns.forEach(function (o) {
+        var k = o.getAttribute('data-rot');
+        o.setAttribute('style', k === v ? PILL_ON : PILL_OFF);
+        o.setAttribute('aria-pressed', k === v ? 'true' : 'false');
+      });
+      document.getElementById('kk-rot').textContent = ROT[v];
+    });
+  });
+  // Analytics helper (same hook as the previous page): logs clicks on [data-analytics] links.
+  window.logAnalyticsEvent = window.logAnalyticsEvent || function (name, payload) { console.log('[Analytics Event]:', name, payload || {}); };
+  document.querySelectorAll('[data-analytics]').forEach(function (el) {
+    el.addEventListener('click', function () { window.logAnalyticsEvent(el.getAttribute('data-analytics'), { href: el.getAttribute('href') }); });
+  });
+  document.querySelectorAll('details').forEach(function (d) {
+    d.addEventListener('toggle', function () { if (d.open) window.logAnalyticsEvent('faq_open', { question: d.querySelector('summary').textContent.replace('+', '').trim() }); });
+  });
+})();
+</script>
 </body>
 </html>
